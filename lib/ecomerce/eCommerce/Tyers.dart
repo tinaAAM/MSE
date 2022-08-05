@@ -1,0 +1,602 @@
+// ignore: file_names
+import 'package:flutter/material.dart';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:mse/applocal.dart';
+import 'package:mse/cart.dart';
+import 'package:mse/classe/storItem.dart';
+import 'package:mse/closedart.dart';
+import 'package:mse/config.dart';
+import 'package:mse/ecomerce/eCommerce/ECommerceFunction/gridview.dart';
+import 'package:mse/main.dart';
+import 'package:mse/E_comerce.dart';
+
+class Tyers extends StatefulWidget {
+  const Tyers({Key? key}) : super(key: key);
+
+  @override
+  State<Tyers> createState() => _TyersState();
+}
+
+class _TyersState extends State<Tyers> {
+  String? lang;
+  bool down = true;
+  //  final GlobalKey _mesKey = GlobalKey();
+  final GlobalKey _accKey = GlobalKey();
+
+  TextEditingController searchtext = new TextEditingController();
+  //===================
+  final key = GlobalKey<ScaffoldState>();
+  final TextEditingController _searchQuery = TextEditingController();
+  // List<Building> _list;
+  List<StoreItem> _storeSearchList = [];
+
+  bool? _IsSearching;
+  String _searchText = "";
+
+  //=====================/store_items/fetch_by_category_url/impliments
+  List<StoreItem> store = [];
+
+  Future<List<StoreItem>> fetchStore() async {
+    final response = await http.get(Uri.parse(
+        'http://mse.mahgoubsons.com/store_items/fetch_by_category_url/tyres'));
+
+    if (response.statusCode == 200) {
+      setState(() {});
+      var values = json.decode(response.body);
+      //  print("am here ${values.toString()}");
+      if (values.length > 0) {
+        for (int i = 0; i < values.length; i++) {
+          if (values[i] != null) {
+            Map<String, dynamic> map = values[i];
+            store.add(StoreItem.fromJson(map));
+
+            //   print('store-------${store.length}');
+            // print('store-------${store[i].item_name_english}');
+          }
+        }
+      }
+      // print(store[1]);
+      return store;
+    } else {
+      // If the server did not return a 200 OK response,
+      // then throw an exception.
+      print("token ${response.statusCode}");
+      throw Exception('Failed to load ');
+    }
+  }
+
+  //=====================
+  bool loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    print(fetchStore().then((value) {
+      setState(() {
+        loaded = true;
+        _storeSearchList = store;
+      });
+    }));
+    //  WidgetsBinding.instance.addPostFrameCallback((_) => fetchMachinery());
+    setState(() {
+      lang = mySharedPreferences!.getString('lang');
+      //  arabicLanguage = lang == 'ar' ? true : false;
+      // print("in first step${lang}");
+      _IsSearching = false;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return WillPopScope(
+        onWillPop: new closeDart(context).onBackPressed,
+        child: Scaffold(
+          key: key,
+          resizeToAvoidBottomInset: false,
+          body: Container(
+            //color: Colors.blue,
+            height: SizeConfig.heightMultiplier! * 100,
+            width: SizeConfig.widthMultiplier! * 100,
+            margin: EdgeInsets.only(
+              left: SizeConfig.widthMultiplier! * 2,
+              right: SizeConfig.widthMultiplier! * 2,
+              bottom: SizeConfig.heightMultiplier!,
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment
+                      .center, //Center Column contents vertically,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Container(
+                        //  color: Colors.green,
+                        height: SizeConfig.heightMultiplier! * 30,
+                        child: Stack(clipBehavior: Clip.none, children: [
+                          Column(
+                              mainAxisAlignment: MainAxisAlignment
+                                  .center, //Center Column contents vertically,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: <Widget>[
+                                Directionality(
+                                  textDirection: TextDirection.ltr,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment
+                                        .start, //Center Column contents vertically,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      Flexible(
+                                        fit: FlexFit.loose,
+                                        child: Container(
+                                          // color: Colors.amber,
+                                          width:
+                                              SizeConfig.widthMultiplier! * 10,
+                                          child: Align(
+                                            alignment: Alignment.center,
+                                            child: IconButton(
+                                              padding: EdgeInsets.zero,
+                                              onPressed: () {
+                                                Navigator.of(context).push(
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            Ecom()));
+                                              },
+                                              icon: Icon(
+                                                  Icons.arrow_back_ios_sharp,
+                                                  color: Colors.black,
+                                                  size: SizeConfig
+                                                          .imageSizeMultiplier! *
+                                                      5),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      Expanded(
+                                          flex: 7,
+                                          child: Container(
+                                              // color: Colors.amber,
+                                              // padding: EdgeInsets.only(
+                                              //   top: SizeConfig.heightMultiplier!),
+                                              child: Align(
+                                            alignment: Alignment.center,
+                                            child: Text(
+                                              "${getLang(context, "Tyers")}",
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontSize: SizeConfig
+                                                          .textMultiplier! *
+                                                      2,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontFamily: 'Arial'),
+                                            ),
+                                          ))),
+                                      Expanded(
+                                        flex: 1,
+                                        child: InkWell(
+                                          onTap: () {
+                                            Navigator.of(context).push(
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        Cart()));
+                                          },
+                                          child: Container(
+                                              child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .center, //Center Column contents vertically,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                Stack(
+                                                  clipBehavior: Clip.none,
+                                                  children: [
+                                                    Align(
+                                                      alignment:
+                                                          Alignment.center,
+                                                      child: Icon(
+                                                        Icons
+                                                            .shopping_cart_outlined,
+                                                        color: Colors.grey[400],
+                                                        size: SizeConfig
+                                                                .imageSizeMultiplier! *
+                                                            7.5,
+                                                      ),
+                                                    ),
+                                                    Positioned(
+                                                      right: 0,
+                                                      top: -10,
+                                                      child: Container(
+                                                        width: SizeConfig
+                                                                .widthMultiplier! *
+                                                            2,
+                                                        height: SizeConfig
+                                                                .heightMultiplier! *
+                                                            2,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          shape:
+                                                              BoxShape.circle,
+                                                          color:
+                                                              Color(0xffea2127),
+                                                          border: Border.all(
+                                                              color: Color(
+                                                                  0xffea2127),
+                                                              width: 1),
+                                                        ),
+                                                      ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ])),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Flexible(
+                                  flex: 2,
+                                  fit: FlexFit.loose,
+                                  child: InkWell(
+                                    child: Container(
+                                      margin: EdgeInsets.only(
+                                        //top: SizeConfig.heightMultiplier! * 1.5,
+                                        left: SizeConfig.widthMultiplier! * 2,
+                                        right: SizeConfig.widthMultiplier! * 2,
+                                      ),
+                                      padding: EdgeInsets.only(
+                                        //top: SizeConfig.heightMultiplier! * 1.5,
+                                        left: SizeConfig.widthMultiplier! * 4,
+                                        right: SizeConfig.widthMultiplier! * 4,
+                                      ),
+                                      width: SizeConfig.widthMultiplier! * 100,
+                                      height: SizeConfig.heightMultiplier! * 7,
+                                      decoration: BoxDecoration(
+                                        color: Color(0xffDFDFDF),
+                                        borderRadius: BorderRadius.circular(14),
+                                      ),
+                                      child: TextFormField(
+                                        controller: searchtext,
+                                        onChanged: (text) {
+                                          if (text.isEmpty) {
+                                            setState(() {
+                                              _storeSearchList = store;
+                                            });
+                                          } else {
+                                            setState(() {
+                                              _storeSearchList = store
+                                                  .where((storeData) =>
+                                                      storeData
+                                                          .item_name_english
+                                                          .toLowerCase()
+                                                          .contains(searchtext
+                                                              .text
+                                                              .toLowerCase()))
+                                                  .toList();
+                                            });
+                                          }
+                                          print('First text field: $text');
+                                        },
+                                        onTap: () {
+                                          if (!down) {
+                                            setState(() {
+                                              down = true;
+                                            });
+                                          }
+                                        },
+                                        textAlignVertical:
+                                            TextAlignVertical.center,
+                                        textAlign: lang == 'ar'
+                                            ? TextAlign.right
+                                            : TextAlign.left,
+                                        style: TextStyle(
+                                            color: Color(0xffBFBFC0),
+                                            fontSize:
+                                                SizeConfig.textMultiplier! * 2),
+                                        decoration: InputDecoration(
+                                          contentPadding:
+                                              const EdgeInsets.all(0.0),
+                                          suffixIcon: IconButton(
+                                            //  padding: const EdgeInsets.only(bottom: 30),
+                                            icon: Icon(Icons.clear,
+                                                color: const Color(0xff868686),
+                                                size: SizeConfig
+                                                        .imageSizeMultiplier! *
+                                                    8),
+                                            onPressed: () {
+                                              setState(() {
+                                                searchtext.clear();
+
+                                                setState(() {
+                                                  _storeSearchList = store;
+                                                });
+                                              });
+                                            },
+                                          ),
+                                          prefixIcon: IconButton(
+                                            //  padding: const EdgeInsets.only(bottom: 30),
+                                            icon: Icon(Icons.search,
+                                                color: const Color(0xff868686),
+                                                size: SizeConfig
+                                                        .imageSizeMultiplier! *
+                                                    8),
+                                            onPressed: () {},
+                                          ),
+                                          hintStyle: TextStyle(
+                                              color: Color(0xffC1C1C1),
+                                              fontSize:
+                                                  SizeConfig.textMultiplier! *
+                                                      2.5,
+                                              fontFamily: "Arial"),
+                                          hintText:
+                                              "${getLang(context, "Search")}",
+                                          border: InputBorder.none,
+                                        ),
+                                      ),
+                                    ),
+                                    onTap: () {
+                                      if (!down) {
+                                        setState(() {
+                                          down = true;
+                                        });
+                                      }
+                                    },
+                                  ),
+                                ),
+                                Flexible(
+                                    flex: 2,
+                                    fit: FlexFit.loose,
+                                    child: Container(
+                                        //   color: Colors.red,
+                                        margin: EdgeInsets.only(
+                                          top: SizeConfig.heightMultiplier! * 2,
+                                          left: SizeConfig.widthMultiplier! * 2,
+                                          right:
+                                              SizeConfig.widthMultiplier! * 2,
+                                        ),
+                                        width:
+                                            SizeConfig.widthMultiplier! * 100,
+                                        height:
+                                            SizeConfig.heightMultiplier! * 6,
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment
+                                              .start, //Center Column contents vertically,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Flexible(
+                                                flex: 3,
+                                                child: Container(
+                                                  //  color: Colors.white,
+                                                  child: Row(
+                                                    children: [
+                                                      Text(
+                                                        loaded
+                                                            ? _storeSearchList
+                                                                .length
+                                                                .toString()
+                                                            : " ",
+                                                        style: TextStyle(
+                                                            color: Colors.black,
+                                                            fontSize: SizeConfig
+                                                                    .textMultiplier! *
+                                                                2,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontFamily:
+                                                                'Arial'),
+                                                      ),
+                                                      SizedBox(
+                                                        width: SizeConfig
+                                                                .widthMultiplier! *
+                                                            2,
+                                                      ),
+                                                      Text(
+                                                        "${getLang(context, "Tyers")}",
+                                                        style: TextStyle(
+                                                            color: Colors.black,
+                                                            fontSize: SizeConfig
+                                                                    .textMultiplier! *
+                                                                2,
+                                                            fontWeight:
+                                                                FontWeight.bold,
+                                                            fontFamily:
+                                                                'Arial'),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )),
+                                            Spacer(flex: 1),
+                                          ],
+                                        ))),
+                              ]),
+                        ])),
+                    Container(
+                        //  color: Colors.red,
+                        height: SizeConfig.heightMultiplier! * 65,
+                        child: LayoutBuilder(
+                          builder: (BuildContext context,
+                              BoxConstraints viewportConstraints) {
+                            return SingleChildScrollView(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                    minHeight: viewportConstraints.maxHeight),
+                                child: Column(children: [
+                                  Opacity(
+                                      opacity: down ? 1.0 : 0.2,
+                                      child: /* down
+                                          ? IgnorePointer(
+                                              ignoring: !down ? true : false,
+                                              child: Grideview(down))
+                                          :*/
+                                          loaded
+                                              ? Container()
+                                              : Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .center, //Center Column contents vertically,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                      Center(
+                                                          child: Container(
+                                                        width: SizeConfig
+                                                                .widthMultiplier! *
+                                                            100,
+                                                        height: SizeConfig
+                                                                .heightMultiplier! *
+                                                            50,
+                                                        //  color: Colors.red,
+                                                        alignment:
+                                                            Alignment.center,
+                                                        child: Container(
+                                                            child:
+                                                                CircularProgressIndicator(
+                                                          valueColor:
+                                                              new AlwaysStoppedAnimation<
+                                                                      Color>(
+                                                                  Colors
+                                                                      .red), //choose your own color
+                                                        )),
+                                                      ))
+                                                    ]))
+                                  // remaining stuffs
+                                ]),
+                              ),
+                            );
+                          },
+                        ))
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ));
+  }
+
+  Future<dynamic> menue2(BuildContext context) {
+    final List<String> branch = [
+      "Nyala",
+      "Dongola",
+      "Gedaref",
+      "Atbara",
+      "New Halfa",
+      "Managil",
+      "Damzin",
+      "Al Fasher",
+      "El Ginena",
+      "Wad-Madni"
+    ];
+    return showModalBottomSheet(
+        context: context,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(20),
+          ),
+        ),
+        builder: (context) {
+          return Container(
+            decoration: BoxDecoration(
+                color: Colors.red,
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(50.0),
+                    topRight: Radius.circular(50.0))),
+            height: SizeConfig.heightMultiplier! * 100,
+            //could change this to Color(0xFF737373),
+            //so you don't have to change MaterialApp canvasColor
+            child: new Container(
+              decoration: new BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: new BorderRadius.only(
+                      topLeft: const Radius.circular(50.0),
+                      topRight: const Radius.circular(50.0))),
+              child: ListView.builder(
+                  itemCount: branch.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Center(
+                        child: Container(
+                            margin: EdgeInsets.all(10),
+                            width: SizeConfig.widthMultiplier! * 100,
+                            height: SizeConfig.heightMultiplier! * 8,
+                            alignment: Alignment.center,
+                            color: Colors.red,
+                            child: Text(
+                              branch[index],
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold),
+                            )));
+                  }),
+            ),
+          );
+        });
+  }
+
+  Future<dynamic> menue(BuildContext context) {
+    //final List<String> branch=["Nyala","Dongola","Gedaref","Atbara","New Halfa","Managil","Damzin","Al Fasher","El Ginena","Wad-Madni"];
+
+    //
+
+    final List<String> Implements = [
+      "Baldan",
+      "Faza",
+      "Dolbi",
+      "Bacanaclar",
+      "Nespeco",
+      "Ozduman",
+      "Messey",
+      "Disc Plough",
+      "Cultivator",
+      "Disc Harrows",
+      "Moldboard Plow"
+    ];
+    /////
+    ///
+    //const EntryItem(this.entry);
+
+    return showModalBottomSheet(
+        context: context,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(20),
+          ),
+        ),
+        builder: (context) {
+          return Container(
+              decoration: BoxDecoration(
+                  color: Colors.red,
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(50.0),
+                      topRight: Radius.circular(50.0))),
+              height: SizeConfig.heightMultiplier! * 100,
+              //could change this to Color(0xFF737373),
+              //so you don't have to change MaterialApp canvasColor
+              child: new Container(
+                decoration: new BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: new BorderRadius.only(
+                        topLeft: const Radius.circular(50.0),
+                        topRight: const Radius.circular(50.0))),
+                child: ListView.builder(
+                    itemCount: Implements.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return Center(
+                          child: Container(
+                              margin: EdgeInsets.all(20),
+                              width: SizeConfig.widthMultiplier! * 100,
+                              height: SizeConfig.heightMultiplier! * 8,
+                              alignment: Alignment.center,
+                              color: Colors.red,
+                              child: Text(
+                                Implements[index],
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
+                              )));
+                    }),
+              ));
+        });
+  }
+}

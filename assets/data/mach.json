@@ -1,0 +1,7 @@
+[
+    {"id":1,"name":"Tractor 001 FF","type":"Bacanklar","price":"R 67000","like":false,"image":"assets/mach1.png"},
+    {"id":2,"name":"Machi 00F","type":"Bacanklar","price":"R 18000","like":false,"image":"assets/mach2.png"},
+    {"id":3,"name":"Machi 00F","type":"Bacanklar","price":"R 67000","like":false,"image":"assets/mach3.png"}
+    
+  ]
+ 
