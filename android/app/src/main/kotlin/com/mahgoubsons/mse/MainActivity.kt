@@ -1,4 +1,4 @@
-package com.Ali.mse
+package com.mahgoubsons.mse
 
 import io.flutter.embedding.android.FlutterActivity
 
