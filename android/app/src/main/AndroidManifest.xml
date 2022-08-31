@@ -3,8 +3,7 @@
    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
    <uses-permission android:name="android.permission.INTERNET"/>
-  
-   <queries>
+     <queries>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
         </intent>
@@ -21,7 +20,7 @@
    <application
         android:label="MSE"
         android:name="${applicationName}"
-         android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="true"
         android:icon="@mipmap/launcher_icon">
            <meta-data android:name="com.google.android.geo.API_KEY"
                android:value="AIzaSyDt7GLzwFJ9sqwUg46xOjCFlH8IuubZZJw"/>
