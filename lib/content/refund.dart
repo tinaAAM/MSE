@@ -39,6 +39,34 @@ class _RefundState extends State<Refund> {
         onWillPop: new closeDart(context).onBackPressed,
         child: Scaffold(
           resizeToAvoidBottomInset: true,
+          bottomSheet: InkWell(
+            child: Container(
+              margin: EdgeInsets.symmetric(
+                  vertical: SizeConfig.heightMultiplier! * 2,
+                  horizontal: SizeConfig.widthMultiplier! * 5),
+              height: SizeConfig.heightMultiplier! * 7,
+              width: SizeConfig.widthMultiplier! * 100,
+              decoration: BoxDecoration(
+                color: Color(0xffEA2127),
+                borderRadius: BorderRadius.circular(40),
+              ),
+              child: Center(
+                child: Text(
+                  "${getLang(context, "Home")}",
+                  style: TextStyle(
+                      color: Colors.white,
+                      fontSize: SizeConfig.textMultiplier! * 2,
+                      fontWeight: FontWeight.normal,
+                      fontFamily: 'Arial'),
+                ),
+              ),
+            ),
+            onTap: () {
+              Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => Dash()),
+                  (route) => false);
+            },
+          ),
           appBar: AppBar(
             elevation: 0,
             backgroundColor: Colors.white,
@@ -121,10 +149,12 @@ class _RefundState extends State<Refund> {
                                           left: SizeConfig.widthMultiplier! * 4,
                                           right:
                                               SizeConfig.widthMultiplier! * 4,
-                                          bottom: SizeConfig.heightMultiplier!,
+                                          bottom:
+                                              SizeConfig.heightMultiplier! * 4,
                                         ),
-                                        child: Text(
-                                            content[0].page_body_english)))))
+                                        child: Text(lang == 'en'
+                                            ? content[0].page_body_english
+                                            : content[0].page_body_arabic)))))
                       ])))
               : Center(
                   child: Container(

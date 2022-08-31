@@ -3,9 +3,9 @@ import 'package:url_launcher/url_launcher.dart';
 
 class WhatsApp {
   launchWhatsapp() async {
-    var whatsapp = "+249918032245";
+    var whatsapp = "+249123246987";
     var whatsappAndroid = Uri.parse(
-        "whatsapp://send?phone=$whatsapp&text=Hi, from MSE mopile app");
+        "whatsapp://send?phone=$whatsapp&text=Hi, from MSE mobile app");
     if (await canLaunchUrl(whatsappAndroid)) {
       await launchUrl(whatsappAndroid);
     } else {}

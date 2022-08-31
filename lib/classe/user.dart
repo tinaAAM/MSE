@@ -1,28 +1,5 @@
 /*
-"id":"11",
-"first_name":"first",
-"middle_name":"Joseph",
-"last_name":"Sparrow",
-"account_type_id":"3",
-"mobile_number":"249918032245",
-"date_joined":"1651231542",
-"code":"E7DRAZALscb7n7WA",
-"num_logins":"134",
-"last_login":"1652808805"
-,"trongate_user_id":"15",
-"confirmed":"1",
-"user_token":"",
-"customer_ref":"BHQHSTA3a",
-"latitude":"",
-"longitude":"",
-"location_name":null,
-"trongatetoken":"t444luLKJLy2lQjabUVUoIXyYouBYhFe"
-{"id":"11","first_name":"Abdelaziz","middle_name":"Osman","last_name":"Ahmed","account_type_id":"1","mobile_number":"249918032245","date_joined":"1651231542","code":"E7DRAZALscb7n7WA","num_logins":"187","last_login":"1655805088","trongate_user_id":"15","confirmed":"1","user_token":"","customer_ref":"BHQHSTA3a","latitude":"","longitude":"","location_name":null,"active":"0","trongatetoken":"Sh0X7ipxGKqyNWru_y02y0cNnN4X3PGz"}
-"farm_location":"",
-    "farm_size":"",
-    "crop_farm":"",
-    "cheque_option":"",
-
+id: 1, first_name: Abdelaziz, middle_name: Osman, last_name: Ahmed, account_type_id: 1, mobile_number: 249918032245, date_joined: 1656845714, code: jnUSpmZCcSNvaTzP, num_logins: 537, last_login: 1661422851, trongate_user_id: 3, confirmed: 1, user_token: , customer_ref: Tn9Gk72Qw, latitude: 15.6047716, longitude: 32.5313093, location_name: Al Khurtum,,KhartoumKhartoumJG3J+WGF, farm_location: Gadarif, farm_size: 100.00, crop_farm: S00003, cheque_option: , city: 1, sap_business_partners_card_code: Mob000002, sap_business_partners_created_status: 1, active: 1, trongatetoken: QoBbB4XkHpfVD1ouf8wPjJOYqglcZOMM
 */
 import 'dart:convert';
 
@@ -41,13 +18,13 @@ class User {
   final String mobile_number;
   final String date_joined;
   final String code;
-  final String password;
+  // final String password;
   final String num_logins;
   final String last_login;
   final String trongate_user_id;
   final String confirmed;
-  final String user_token;
-  final String sms_code;
+  final String cheque_option;
+  //final String sms_code;
   final String customer_ref;
   final String trongatetoken;
   final String latitude;
@@ -57,14 +34,13 @@ class User {
   final String farm_size;
   final String crop_farm;
   final String city;
-  final String cheque_option;
 
   User({
+    required this.cheque_option,
     required this.city,
     required this.farm_location,
     required this.farm_size,
     required this.crop_farm,
-    required this.cheque_option,
     required this.active,
     required this.id,
     required this.first_name,
@@ -76,13 +52,12 @@ class User {
     required this.mobile_number,
     required this.date_joined,
     required this.code,
-    required this.password,
+    //   required this.password,
     required this.num_logins,
     required this.last_login,
     required this.trongate_user_id,
     required this.confirmed,
-    required this.user_token,
-    required this.sms_code,
+    // required this.sms_code,
     required this.customer_ref,
     required this.trongatetoken,
     required this.latitude,
@@ -108,24 +83,23 @@ class User {
         account_type_id: json['account_type_id'],
         //  email_address: json['email_address'],
         mobile_number: json['mobile_number'],
-        date_joined: json[' date_joined '],
+        date_joined: json['date_joined'],
         code: json['code'],
-        password: json['password'],
+        //   password: json['password'],
         num_logins: json['num_logins'],
         last_login: json['last_login'],
         trongate_user_id: json["trongate_user_id"],
         confirmed: json['confirmed'],
-        user_token: json['user_token'],
-        sms_code: json['sms_code'],
+        //sms_code: json['sms_code'],
         customer_ref: json['customer_ref'],
         trongatetoken: json['trongatetoken'],
         latitude: json['latitude'],
         longitude: json['longitude'],
         location_name: json['location_name'],
-        cheque_option: json['cheque_option'],
         crop_farm: json['crop_farm'],
         farm_location: json['farm_location'],
         farm_size: json['farm_size'],
-        city: json['city']);
+        city: json['city'],
+        cheque_option: json['cheque_option']);
   }
 }

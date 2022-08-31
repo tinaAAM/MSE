@@ -213,199 +213,206 @@ class _pendingJobState extends State<pendingJob> {
                         SizedBox(
                           height: SizeConfig.heightMultiplier!,
                         ),
-                        Row(
-                            mainAxisAlignment: MainAxisAlignment
-                                .start, //Center Row contents horizontally,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              InkWell(
-                                  child: Container(
-                                    height: SizeConfig.heightMultiplier! * 8,
-                                    color: Colors.white,
-                                    margin: EdgeInsets.all(2),
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 4),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Align(
-                                          alignment: Alignment.center,
-                                          child: Container(
-                                            width:
-                                                SizeConfig.widthMultiplier! * 3,
+                        Expanded(
+                          child: Row(
+                              mainAxisAlignment: MainAxisAlignment
+                                  .start, //Center Row contents horizontally,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                SizedBox(
+                                  width: SizeConfig.widthMultiplier!,
+                                ),
+                                InkWell(
+                                    child: Container(
+                                      height: SizeConfig.heightMultiplier! * 8,
+                                      //margin: EdgeInsets.all(2),
+                                      //  padding:
+                                      //     EdgeInsets.symmetric(horizontal: 4),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment
+                                            .start, //Center Row contents horizontally,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Align(
+                                            alignment: Alignment.center,
+                                            child: Container(
+                                              width:
+                                                  SizeConfig.widthMultiplier! *
+                                                      2,
+                                              height:
+                                                  SizeConfig.heightMultiplier! *
+                                                      2,
+                                              child: Radio(
+                                                value: 1,
+                                                groupValue: _JobStatus,
+                                                activeColor: Colors.red,
+                                                onChanged: (value) {
+                                                  setState(() {
+                                                    _JobStatus = 1;
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(
+                                              width:
+                                                  SizeConfig.widthMultiplier! *
+                                                      4),
+                                          Container(
+                                            alignment: lang == 'ar'
+                                                ? Alignment.centerRight
+                                                : Alignment.centerLeft,
+                                            //  alignment: Alignment
+                                            //   .centerLeft,
+                                            width: SizeConfig.widthMultiplier! *
+                                                20,
                                             height:
                                                 SizeConfig.heightMultiplier! *
                                                     5,
+                                            child: Text(
+                                              getLang(context, "Pending"),
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontSize: SizeConfig
+                                                          .textMultiplier! *
+                                                      1.2,
+                                                  fontWeight: FontWeight.normal,
+                                                  fontFamily: 'Arial'),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    onTap: () {
+                                      setState(() {
+                                        _JobStatus = 1;
+                                      });
+                                    }),
+                                InkWell(
+                                    child: Container(
+                                      height: SizeConfig.heightMultiplier! * 8,
+                                      /*  margin: EdgeInsets.all(2),
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 4),*/
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment
+                                            .start, //Center Row contents horizontally,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            width:
+                                                SizeConfig.widthMultiplier! * 2,
+                                            height:
+                                                SizeConfig.heightMultiplier! *
+                                                    2,
                                             child: Radio(
-                                              value: 1,
-                                              groupValue: _JobStatus,
                                               activeColor: Colors.red,
+                                              value: 2,
+                                              groupValue: _JobStatus,
                                               onChanged: (value) {
                                                 setState(() {
-                                                  _JobStatus = 1;
+                                                  _JobStatus = 2;
                                                 });
                                               },
                                             ),
                                           ),
-                                        ),
-                                        SizedBox(
+                                          SizedBox(
+                                              width:
+                                                  SizeConfig.widthMultiplier! *
+                                                      4),
+                                          Container(
+                                            alignment: lang == 'ar'
+                                                ? Alignment.centerRight
+                                                : Alignment.centerLeft,
                                             width: SizeConfig.widthMultiplier! *
-                                                2),
-                                        Container(
-                                          alignment: lang == 'ar'
-                                              ? Alignment.centerRight
-                                              : Alignment.centerLeft,
-                                          //  alignment: Alignment
-                                          //   .centerLeft,
-                                          width:
-                                              SizeConfig.widthMultiplier! * 20,
-                                          height:
-                                              SizeConfig.heightMultiplier! * 5,
-                                          child: Text(
-                                            getLang(context, "Pending"),
-                                            style: TextStyle(
-                                                color: Colors.black,
-                                                fontSize:
-                                                    SizeConfig.textMultiplier! *
-                                                        2,
-                                                fontWeight: FontWeight.normal,
-                                                fontFamily: 'Arial'),
+                                                20,
+                                            height:
+                                                SizeConfig.heightMultiplier! *
+                                                    5,
+                                            child: Text(
+                                              getLang(context, "Close"),
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontSize: SizeConfig
+                                                          .textMultiplier! *
+                                                      1.2,
+                                                  fontWeight: FontWeight.normal,
+                                                  fontFamily: 'Arial'),
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  onTap: () {
-                                    setState(() {
-                                      _JobStatus = 1;
-                                    });
-                                  }),
-                              SizedBox(
-                                width: SizeConfig.widthMultiplier!,
-                              ),
-                              InkWell(
-                                  child: Container(
-                                    height: SizeConfig.heightMultiplier! * 8,
-                                    color: Colors.white,
-                                    margin: EdgeInsets.all(2),
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 4),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          width:
-                                              SizeConfig.widthMultiplier! * 3,
-                                          height:
-                                              SizeConfig.heightMultiplier! * 5,
-                                          child: Radio(
-                                            activeColor: Colors.red,
-                                            value: 2,
-                                            groupValue: _JobStatus,
-                                            onChanged: (value) {
-                                              setState(() {
-                                                _JobStatus = 2;
-                                              });
-                                            },
+                                    onTap: () {
+                                      setState(() {
+                                        _JobStatus = 2;
+                                      });
+                                    }),
+                                InkWell(
+                                    child: Container(
+                                      height: SizeConfig.heightMultiplier! * 8,
+                                      /*  margin: EdgeInsets.all(2),
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 4),*/
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment
+                                            .start, //Center Row contents horizontally,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Container(
+                                            width:
+                                                SizeConfig.widthMultiplier! * 2,
+                                            height:
+                                                SizeConfig.heightMultiplier! *
+                                                    2,
+                                            child: Radio(
+                                              activeColor: Colors.red,
+                                              value: 3,
+                                              groupValue: _JobStatus,
+                                              onChanged: (value) {
+                                                setState(() {
+                                                  _JobStatus = 3;
+                                                });
+                                              },
+                                            ),
                                           ),
-                                        ),
-                                        SizedBox(
-                                            width: SizeConfig.widthMultiplier!),
-                                        Container(
-                                          alignment: lang == 'ar'
-                                              ? Alignment.centerRight
-                                              : Alignment.centerLeft,
-                                          width:
-                                              SizeConfig.widthMultiplier! * 20,
-                                          height:
-                                              SizeConfig.heightMultiplier! * 5,
-                                          child: Text(
-                                            getLang(context, "Close"),
-                                            style: TextStyle(
-                                                color: Colors.black,
-                                                fontSize:
-                                                    SizeConfig.textMultiplier! *
-                                                        2,
-                                                fontWeight: FontWeight.normal,
-                                                fontFamily: 'Arial'),
+                                          SizedBox(
+                                              width:
+                                                  SizeConfig.widthMultiplier! *
+                                                      4),
+                                          Container(
+                                            alignment: lang == 'ar'
+                                                ? Alignment.centerRight
+                                                : Alignment.centerLeft,
+                                            width: SizeConfig.widthMultiplier! *
+                                                20,
+                                            height:
+                                                SizeConfig.heightMultiplier! *
+                                                    5,
+                                            child: Text(
+                                              getLang(context, "Open"),
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontSize: SizeConfig
+                                                          .textMultiplier! *
+                                                      1.2,
+                                                  fontWeight: FontWeight.normal,
+                                                  fontFamily: 'Arial'),
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                  onTap: () {
-                                    setState(() {
-                                      _JobStatus = 2;
-                                    });
-                                  }),
-                              SizedBox(
-                                width: SizeConfig.widthMultiplier!,
-                              ),
-                              InkWell(
-                                  child: Container(
-                                    height: SizeConfig.heightMultiplier! * 8,
-                                    color: Colors.white,
-                                    margin: EdgeInsets.all(2),
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 4),
-                                    child: Row(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Container(
-                                          width:
-                                              SizeConfig.widthMultiplier! * 3,
-                                          height:
-                                              SizeConfig.heightMultiplier! * 5,
-                                          child: Radio(
-                                            activeColor: Colors.red,
-                                            value: 3,
-                                            groupValue: _JobStatus,
-                                            onChanged: (value) {
-                                              setState(() {
-                                                _JobStatus = 3;
-                                              });
-                                            },
-                                          ),
-                                        ),
-                                        SizedBox(
-                                            width: SizeConfig.widthMultiplier!),
-                                        Container(
-                                          alignment: lang == 'ar'
-                                              ? Alignment.centerRight
-                                              : Alignment.centerLeft,
-                                          width:
-                                              SizeConfig.widthMultiplier! * 20,
-                                          height:
-                                              SizeConfig.heightMultiplier! * 5,
-                                          child: Text(
-                                            getLang(context, "Open"),
-                                            style: TextStyle(
-                                                color: Colors.black,
-                                                fontSize:
-                                                    SizeConfig.textMultiplier! *
-                                                        2,
-                                                fontWeight: FontWeight.normal,
-                                                fontFamily: 'Arial'),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  onTap: () {
-                                    setState(() {
-                                      _JobStatus = 3;
-                                    });
-                                  }),
-                            ]),
+                                    onTap: () {
+                                      setState(() {
+                                        _JobStatus = 3;
+                                      });
+                                    }),
+                              ]),
+                        ),
                         SizedBox(
                           height: SizeConfig.heightMultiplier!,
                         ),
@@ -646,11 +653,14 @@ class _pendingJobState extends State<pendingJob> {
                                                                                           color: Color(0xffe2e2e2),
                                                                                         ),
                                                                                       ),
-                                                                                      child: Text(_JobStatus == 1
-                                                                                          ? Pendding[i].createdate.substring(0, 10)
-                                                                                          : _JobStatus == 2
-                                                                                              ? Close[i].createdate.substring(0, 10)
-                                                                                              : Open[i].createdate.substring(0, 10))),
+                                                                                      child: Text(
+                                                                                        _JobStatus == 1
+                                                                                            ? Pendding[i].createdate.substring(0, 10)
+                                                                                            : _JobStatus == 2
+                                                                                                ? Close[i].createdate.substring(0, 10)
+                                                                                                : Open[i].createdate.substring(0, 10),
+                                                                                        style: TextStyle(color: Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, fontFamily: "Arial"),
+                                                                                      )),
                                                                                 ],
                                                                               ),
                                                                             )),
@@ -679,12 +689,14 @@ class _pendingJobState extends State<pendingJob> {
                                                                                       ),
                                                                                     ),
                                                                                     child: Text(
-                                                                                        _JobStatus == 1
-                                                                                            ? Pendding[i].subject
-                                                                                            : _JobStatus == 2
-                                                                                                ? Close[i].subject
-                                                                                                : Open[i].subject,
-                                                                                        maxLines: 4),
+                                                                                      _JobStatus == 1
+                                                                                          ? Pendding[i].subject
+                                                                                          : _JobStatus == 2
+                                                                                              ? Close[i].subject
+                                                                                              : Open[i].subject,
+                                                                                      maxLines: 4,
+                                                                                      style: TextStyle(color: Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, fontFamily: "Arial"),
+                                                                                    ),
                                                                                   )
                                                                                 ],
                                                                               ),

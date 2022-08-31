@@ -399,7 +399,7 @@ class _OpenServeyState extends State<OpenServey> {
                                     left: SizeConfig.widthMultiplier!,
                                     right: SizeConfig.widthMultiplier!),
                                 child: Text(
-                                  getLang(context, "Servey"),
+                                  getLang(context, "Survey"),
                                   style: TextStyle(
                                       color: Colors.white,
                                       fontSize:

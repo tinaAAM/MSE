@@ -208,7 +208,7 @@ class _OneMsgState extends State<OneMsg> {
                         widget.msg.date_created,
                         style: TextStyle(
                           color: Colors.blueGrey,
-                          fontSize: SizeConfig.textMultiplier! * 1.7,
+                          fontSize: SizeConfig.textMultiplier! * 1.5,
                         ),
                       ),
                     ),

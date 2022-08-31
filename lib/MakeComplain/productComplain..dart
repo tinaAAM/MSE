@@ -28,7 +28,7 @@ class productComplain extends StatefulWidget {
 }
 
 class _productComplainState extends State<productComplain> {
-  var outputFormat = DateFormat('yyyy-mm-dd');
+  var outputFormat = DateFormat('yyyy-MM-dd');
   DateTime _selectedDate = DateTime.now();
   bool _absorbing = false;
   final GlobalKey dropdownKey = GlobalKey();

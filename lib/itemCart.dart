@@ -862,6 +862,8 @@ class _ItemCartState extends State<ItemCart> {
                                                                       5),
                                                               onPressed:
                                                                   () async {
+                                                                print(
+                                                                    "promo_code${_controllers[i].text}product_code ${MyCart[i].item_code}");
                                                                 if (_controllers[
                                                                         i]
                                                                     .text
@@ -921,7 +923,7 @@ class _ItemCartState extends State<ItemCart> {
                                                                                 }))
                                                                             .then((http.Response
                                                                                 e) {
-                                                                      Fluttertoast.showToast(
+                                                                      /*  Fluttertoast.showToast(
                                                                           msg:
                                                                               "http.Response e ${e.statusCode} body ${e.body} my Cart is ${MyCart[i].id} promocode id ${MyCart[i].promo_code_id}",
                                                                           toastLength: Toast
@@ -935,7 +937,7 @@ class _ItemCartState extends State<ItemCart> {
                                                                           textColor: Colors
                                                                               .white,
                                                                           fontSize:
-                                                                              16.0);
+                                                                              16.0);*/
                                                                       print(
                                                                           "http.Response e ${e.statusCode} body ${e.body} my Cart is ${MyCart[i].id} promocode id ${MyCart[i].promo_code_id}");
                                                                       if (e.statusCode ==
@@ -1041,7 +1043,9 @@ class _ItemCartState extends State<ItemCart> {
                                                                       }
                                                                     });
                                                                   } else {
-                                                                    Fluttertoast.showToast(
+                                                                    print(
+                                                                        "response http://mse.mahgoubsons.com/promotions/chcek_promotion_api is response ${response.statusCode} body ${json.decode(response.body)}");
+                                                                    /* Fluttertoast.showToast(
                                                                         msg:
                                                                             "response http://mse.mahgoubsons.com/promotions/chcek_promotion_api is response ${response.statusCode} body ${json.decode(response.body)}",
                                                                         toastLength:
@@ -1059,7 +1063,7 @@ class _ItemCartState extends State<ItemCart> {
                                                                             Colors
                                                                                 .white,
                                                                         fontSize:
-                                                                            16.0);
+                                                                            16.0);*/
                                                                     setState(
                                                                         () {
                                                                       PromoCode

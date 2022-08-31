@@ -720,7 +720,9 @@ class _DashState extends State<Dash> {
                           onTap: () {
                             Navigator.of(context).pushAndRemoveUntil(
                                 MaterialPageRoute(
-                                    builder: (context) => TermCondition()),
+                                    builder: (context) => TermCondition(
+                                          afterregister: false,
+                                        )),
                                 (route) => false);
                           },
                         ),

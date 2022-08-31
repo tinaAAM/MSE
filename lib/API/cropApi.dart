@@ -9,7 +9,7 @@ class CropApi {
   Future<List<CropClass>> fetchCrop() async {
     List<CropClass> crop = [];
     final response = await http.get(
-      Uri.parse('http://mse.mahgoubsons.com/api/get/crops'),
+      Uri.parse('http://mse.mahgoubsons.com/api/get/cropdiseases'),
     );
 
     if (response.statusCode == 200) {

@@ -59,6 +59,7 @@ class _PlaceOrderState extends State<PlaceOrder> {
   @override
   initState() {
     token = mySharedPreferences!.getString("token");
+    print("widget total ${widget.total}");
     if (token.toString().length != 0) {
       print("token  ${token}");
       AddressAPI().fetchAddressList(token).then((value) {
@@ -1040,9 +1041,7 @@ class _PlaceOrderState extends State<PlaceOrder> {
                                                       2.2
                                                   : 0),
                                           child: Text(
-                                            selectedPayment == '2'
-                                                ? "${formatter.format(total + transactionFees)}"
-                                                : "${formatter.format(total)}",
+                                            "${formatter.format(total + transactionFees + widget.shipping)}",
                                             style: TextStyle(
                                                 color: Colors.red,
                                                 fontSize:

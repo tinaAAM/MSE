@@ -141,7 +141,7 @@ class _cropDDState extends State<cropDD> {
   List<CropClass> crop = [];
   List<AddressCities> addressCities = [];
   bool loaded = false;
-  var outputFormat = DateFormat('yyyy-mm-dd');
+  var outputFormat = DateFormat('yyyy-MM-dd');
   DateTime _selectedDate = DateTime.now();
   @override
   initState() {
@@ -154,7 +154,7 @@ class _cropDDState extends State<cropDD> {
           for (int i = 0; i < value.length; i++) {
             if (value[i] != null) {
               crop.add(value[i]);
-              print("crop ${crop[i].cropengname}");
+              print("crop ${crop[i].cengname}");
             }
           }
         }
@@ -252,7 +252,7 @@ class _cropDDState extends State<cropDD> {
 
                       // ["crop required","city required","date_planted required","fertiliser_used required","chemicals_used required","address_description required"]
                       request.fields['crop'] =
-                          crop[int.parse(selectedValue!) - 1].cropcode;
+                          crop[int.parse(selectedValue!) - 1].id;
 
                       request.fields['city'] =
                           addressCities[int.parse(selectedValue1!) - 1].id;
@@ -667,8 +667,8 @@ class _cropDDState extends State<cropDD> {
                                                   value: item.id,
                                                   child: Text(
                                                     lang == 'en'
-                                                        ? item.cropengname
-                                                        : item.croparaname,
+                                                        ? item.cengname
+                                                        : item.caraname,
                                                     style: TextStyle(
                                                       fontSize: SizeConfig
                                                               .textMultiplier! *

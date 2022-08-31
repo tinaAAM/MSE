@@ -66,7 +66,7 @@ class _ItemDState extends State<ItemD> {
                 left: SizeConfig.widthMultiplier! * 4,
                 right: SizeConfig.widthMultiplier! * 4,
                 bottom: SizeConfig.heightMultiplier!),
-            height: SizeConfig.heightMultiplier! * 100,
+            height: SizeConfig.heightMultiplier! * 200,
             child: Column(
               mainAxisAlignment:
                   MainAxisAlignment.start, //Center Row contents horizontally,

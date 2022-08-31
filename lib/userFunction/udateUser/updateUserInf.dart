@@ -8,15 +8,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:mse/API/cropAPIupdate.dart';
 import 'package:mse/API/cropsAPI.dart';
 import 'package:mse/Dash.dart';
 import 'package:mse/MSG/acceptMsg.dart';
 import 'package:mse/MSG/errorMsg.dart';
 import 'package:mse/UnionRegistration.dart';
 import 'package:mse/applocal.dart';
+import 'package:mse/classe/cropClassUdateuser.dart';
 import 'package:mse/classe/delivery_address.dart';
 import 'package:mse/classe/user.dart';
 import 'package:mse/classe/userType.dart';
+import 'package:mse/classe/userUpdate.dart';
 import 'package:mse/closedart.dart';
 import 'package:mse/config.dart';
 import 'package:mse/corporateRegister.dart';
@@ -64,6 +67,8 @@ class _updateUserInfState extends State<updateUserInf>
   List<String> tags = [];
   bool cropFlage = true;
   List<String> crop = [];
+  List<CropClassUpdate> cropList = [];
+  String cropDatabase = "";
   //==================user type
   final GlobalKey dropdownKey = GlobalKey();
   String? selectedValue;
@@ -181,7 +186,7 @@ class _updateUserInfState extends State<updateUserInf>
                                       print("falied");
                                     }
                                   });*/
-  late User userData;
+  late UserUpdate userData;
   bool loaded = false;
   Future<String> fetchUser(String token) async {
     final response = await http.get(
@@ -191,12 +196,12 @@ class _updateUserInfState extends State<updateUserInf>
       },
     ).then((http.Response e) {
       if (e.statusCode == 200) {
-        print("response.body in login ${e.body}");
+        print("response.body in update ${e.body}");
         setState(() {
           var values = jsonDecode(e.body);
           if (values != null) {
             Map<String, dynamic> map = values;
-            userData = User.fromJson(map);
+            userData = UserUpdate.fromJson(map);
           }
         });
         return e.statusCode;
@@ -285,9 +290,10 @@ class _updateUserInfState extends State<updateUserInf>
         setState(() {
           fetchUser(token).then((value) {
             setState(() {
-              CropsAPI().fetchCrop().then((value) {
+              CropApiUpdate().fetchCrop().then((value) {
                 setState(() {
                   for (int i = 0; i < value.length; i++) {
+                    cropList.add(value[i]);
                     if (lang == 'en')
                       crop.add(value[i].cropengname);
                     else
@@ -296,7 +302,12 @@ class _updateUserInfState extends State<updateUserInf>
                 });
               }).then((value) {
                 setState(() {
-                  tags.add(crop[int.parse(userData.crop_farm) - 1]);
+                  List<String> clist = userData.crop_farm.split(",");
+                  for (int i = 0; i < clist.length; i++) {
+                    var index = cropList
+                        .indexWhere((element) => element.cropcode == clist[i]);
+                    tags.add(crop[index]);
+                  }
                 });
               });
               print('value ${value}');
@@ -310,8 +321,6 @@ class _updateUserInfState extends State<updateUserInf>
               Area.text = userData.location_name == null
                   ? "Eneter your location"
                   : userData.location_name;
-              passwordController.text = userData.password;
-              passwordController1.text = userData.password;
 
               FarmLocation.text = userData.farm_location;
               FarmSize.text = userData.farm_size;
@@ -452,63 +461,97 @@ class _updateUserInfState extends State<updateUserInf>
                                   });
 
                               if (_activeIndex == 0) {
-                                final response = await http
-                                    .post(
-                                        Uri.parse(
-                                            'http://mse.mahgoubsons.com/accounts/submit_update_account_api'),
-                                        // Send authorization headers to the backend.
-                                        headers: {
-                                          "TRONGATETOKEN": token,
-                                        },
-                                        body: json.encode(
-                                          {
-                                            "first_name": name1.text,
-                                            "middle_name": name2.text,
-                                            "last_name": name3.text,
-                                            "account_type_id": index == -1
-                                                ? userData.account_type_id
-                                                : (index + 1).toString(),
-                                            "farm_location": FarmLocation.text,
-                                            "farm_size": FarmSize.text,
-                                            "crop_farm": crop.indexWhere(
-                                                    (element) =>
-                                                        element == tags.first) +
-                                                1,
-                                          },
-                                        ))
-                                    .then((http.Response e) async {
-                                  print("e for update ${e.statusCode}");
-                                  if (e.statusCode == 200) {
-                                    await Future.delayed(
-                                            const Duration(seconds: 1))
-                                        .then((value) {});
-                                    print("response.body in login ${e.body}");
-                                    setState(() {
-                                      mySharedPreferences?.setString(
-                                          "user", name1.text);
-                                      setState(() {
-                                        _absorbing = true;
-                                      });
-                                      Fluttertoast.showToast(
-                                              msg:
-                                                  getLang(context, "Data Save"),
-                                              toastLength: Toast.LENGTH_SHORT,
-                                              gravity: ToastGravity.CENTER,
-                                              timeInSecForIosWeb: 1,
-                                              backgroundColor: Colors.red,
-                                              textColor: Colors.white,
-                                              fontSize: 16.0)
-                                          .whenComplete(() {
-                                        setState(() {
-                                          _absorbing = false;
-                                        });
-                                      });
-                                      Navigator.of(context).pop();
-                                    });
-                                  } else {
-                                    print("falied");
+                                if (tags.length > 0) {
+                                  for (int i = 0; i < tags.length; i++) {
+                                    var index = cropList.indexWhere((element) =>
+                                        lang == "en"
+                                            ? element.cropengname == tags[i]
+                                            : element.croparaname == tags[i]);
+                                    cropDatabase = cropDatabase +
+                                        cropList[index].cropcode +
+                                        ",";
                                   }
-                                });
+                                  final response = await http
+                                      .post(
+                                          Uri.parse(
+                                              'http://mse.mahgoubsons.com/accounts/submit_update_account_api'),
+                                          // Send authorization headers to the backend.
+                                          headers: {
+                                            "TRONGATETOKEN": token,
+                                          },
+                                          body: json.encode(
+                                            {
+                                              "first_name": name1.text,
+                                              "middle_name": name2.text,
+                                              "last_name": name3.text,
+                                              "account_type_id": index == -1
+                                                  ? userData.account_type_id
+                                                  : (index + 1).toString(),
+                                              "farm_location":
+                                                  FarmLocation.text,
+                                              "farm_size": FarmSize.text,
+                                              "crop_farm": cropDatabase
+                                            },
+                                          ))
+                                      .then((http.Response e) async {
+                                    print("e for update ${e.statusCode}");
+                                    if (e.statusCode == 200) {
+                                      await Future.delayed(
+                                              const Duration(seconds: 1))
+                                          .then((value) {});
+                                      print("response.body in login ${e.body}");
+                                      setState(() {
+                                        mySharedPreferences?.setString(
+                                            "user", name1.text);
+                                        setState(() {
+                                          _absorbing = true;
+                                        });
+                                        Fluttertoast.showToast(
+                                                msg: getLang(
+                                                    context, "Data Save"),
+                                                toastLength: Toast.LENGTH_SHORT,
+                                                gravity: ToastGravity.CENTER,
+                                                timeInSecForIosWeb: 1,
+                                                backgroundColor: Colors.red,
+                                                textColor: Colors.white,
+                                                fontSize: 16.0)
+                                            .whenComplete(() {
+                                          setState(() {
+                                            _absorbing = false;
+                                          });
+                                        });
+                                        Navigator.of(context).pop();
+                                      });
+                                    } else {
+                                      print("falied");
+                                    }
+                                  });
+                                } else {
+                                  //if tags length zero
+                                  await Future.delayed(
+                                          const Duration(seconds: 1))
+                                      .then((value) {
+                                    setState(() {
+                                      _absorbing = true;
+                                    });
+                                    Fluttertoast.showToast(
+                                            msg: lang == 'en'
+                                                ? "Please select crops"
+                                                : "ارجوا اختيار نوع المحصول",
+                                            toastLength: Toast.LENGTH_SHORT,
+                                            gravity: ToastGravity.CENTER,
+                                            timeInSecForIosWeb: 1,
+                                            backgroundColor: Colors.red,
+                                            textColor: Colors.white,
+                                            fontSize: 16.0)
+                                        .whenComplete(() {
+                                      setState(() {
+                                        _absorbing = false;
+                                      });
+                                    });
+                                    Navigator.of(context).pop();
+                                  });
+                                }
                               } else {
                                 if (_activeIndex == 1) {}
                               }

@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:mse/Dash.dart';
 import 'package:mse/applocal.dart';
 import 'package:mse/config.dart';
+import 'package:mse/content/termCondition.dart';
 import 'package:mse/main.dart';
 import 'package:country_picker/country_picker.dart';
 
@@ -178,7 +179,10 @@ class _NGORegistrationState extends State<NGORegistration> {
                   ]),
               onTap: () {
                 Navigator.of(context).pushAndRemoveUntil(
-                    MaterialPageRoute(builder: (context) => Dash()),
+                    MaterialPageRoute(
+                        builder: (context) => TermCondition(
+                              afterregister: true,
+                            )),
                     (route) => false);
                 /*  if (isActive) {
                 setState(() {

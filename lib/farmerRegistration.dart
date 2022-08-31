@@ -13,6 +13,7 @@ import 'package:mse/Dash.dart';
 import 'package:mse/applocal.dart';
 import 'package:mse/closedart.dart';
 import 'package:mse/config.dart';
+import 'package:mse/content/termCondition.dart';
 import 'package:mse/lookupTable/Gender.dart';
 import 'package:mse/main.dart';
 
@@ -230,7 +231,10 @@ class _FarmerRegistrationState extends State<FarmerRegistration> {
                             mySharedPreferences?.setString("user", name1.text);
                           });
                           Navigator.of(context).pushAndRemoveUntil(
-                              MaterialPageRoute(builder: (context) => Dash()),
+                              MaterialPageRoute(
+                                  builder: (context) => TermCondition(
+                                        afterregister: true,
+                                      )),
                               (route) => false);
                         },
                       ),

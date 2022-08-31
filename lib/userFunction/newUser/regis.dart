@@ -7,6 +7,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:intl/intl.dart';
 import 'package:mse/API/addressCityApi.dart';
+import 'package:mse/API/cropAPIupdate.dart';
 import 'package:mse/API/cropsAPI.dart';
 import 'package:mse/Dash.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
@@ -16,6 +17,7 @@ import 'package:mse/UnionRegistration.dart';
 import 'package:mse/applocal.dart';
 import 'package:mse/classe/Crops.dart';
 import 'package:mse/classe/addressCity.dart';
+import 'package:mse/classe/cropClassUdateuser.dart';
 import 'package:mse/classe/errorMsg.dart';
 import 'package:mse/classe/userType.dart';
 
@@ -182,7 +184,7 @@ class _RegisterState extends State<Register> {
   final List<String> error = [];
   late ErrorM errorMsg;
   String description = "";
-  Future<List<String>> fetchCreate() async {
+  Future<List<String>> fetchCreate(String cropDatabaseSave) async {
     print(
         '000000000000000000Adress ${Address} iuyiyiyiyiyiyiyiy(Area.text ++ State.text +  + Region.text)${(Area.text + ',' + State.text + ',' + Region.text)}');
     final response = await http.post(
@@ -201,8 +203,8 @@ class _RegisterState extends State<Register> {
             "location_name": Address,
             "farm_location": FarmLocation.text,
             "farm_size": FarmSize.text,
-            "crop_farm":
-                crop.indexWhere((element) => element == tags.first) + 1,
+            "crop_farm": cropDatabaseSave,
+            //  crop.indexWhere((element) => element == tags.first) + 1,
             "city": selectedValue1
           },
         ));
@@ -251,6 +253,8 @@ class _RegisterState extends State<Register> {
   }
 
   List<String> crop = [];
+  List<CropClassUpdate> cropList = [];
+  String cropDatabase = "";
   List<AddressCities> addressCities = [];
   bool loaded = false;
   @override
@@ -265,9 +269,10 @@ class _RegisterState extends State<Register> {
       // position.latitude=15.5847880;
       // mobileFocuse = FocusNode();
     });
-    CropsAPI().fetchCrop().then((value) {
+    CropApiUpdate().fetchCrop().then((value) {
       setState(() {
         for (int i = 0; i < value.length; i++) {
+          cropList.add(value[i]);
           if (lang == 'en')
             crop.add(value[i].cropengname);
           else
@@ -343,6 +348,16 @@ class _RegisterState extends State<Register> {
                     setState(() {
                       cropFlage = true;
                     });
+                    for (int i = 0; i < tags.length; i++) {
+                      var index = cropList.indexWhere((element) => lang == "en"
+                          ? element.cropengname == tags[i]
+                          : element.croparaname == tags[i]);
+                      cropDatabase =
+                          cropDatabase + cropList[index].cropcode + ",";
+                      print(
+                          "cropList[index + 1].cropcode ${cropList[index].cropcode}");
+                    }
+                    print("cropDatabase${cropDatabase}");
                   }
                   if (selectedValue1 != null) {
                     setState(() {
@@ -365,7 +380,8 @@ class _RegisterState extends State<Register> {
                       print("form!.validate() ${form!.validate()}");
                       if (form.validate()) {
                         form.save();
-                        fetchCreate();
+
+                        fetchCreate(cropDatabase);
                       }
                     } else {}
                   }
