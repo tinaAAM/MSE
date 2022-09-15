@@ -852,9 +852,9 @@ class _ItemCartState extends State<ItemCart> {
                                                                   MyCart[i].promo_code_id !=
                                                                           null
                                                                       ? Icons
-                                                                          .percent
+                                                                          .confirmation_num
                                                                       : Icons
-                                                                          .ads_click_sharp,
+                                                                          .add_sharp,
                                                                   color: Colors
                                                                       .red,
                                                                   size: SizeConfig

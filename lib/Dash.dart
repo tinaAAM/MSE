@@ -309,7 +309,7 @@ class _DashState extends State<Dash> {
                     style:
                         TextStyle(fontSize: SizeConfig.textMultiplier! * 1.5)),
                 icon: Icon(
-                  Icons.whatsapp,
+                  Icons.contact_page_rounded,
                   size: SizeConfig.imageSizeMultiplier! * 8,
                 ),
                 backgroundColor: Colors.green,
@@ -634,7 +634,7 @@ class _DashState extends State<Dash> {
                         ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
-                          title: Icon(Icons.whatsapp, color: Colors.green),
+                          title: Icon(Icons.contact_page_rounded, color: Colors.green),
                           onTap: () {
                             WhatsApp().launchWhatsapp();
                           },

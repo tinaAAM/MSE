@@ -25,7 +25,7 @@ class StoreItem {
   final String item_name_arabic;
   final String item_group_id;
   final String item_code;
-  final String category_id;
+  final String? category_id;
   final String price;
   final String category_url_string;
   final String brand_code;

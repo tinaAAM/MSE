@@ -10,6 +10,7 @@ class User {
   final String id;
   final String first_name;
   final int active;
+  final int is_deleted;
   final String middle_name;
   final String last_name;
   //final String organisation_name;
@@ -42,6 +43,7 @@ class User {
     required this.farm_size,
     required this.crop_farm,
     required this.active,
+    required this.is_deleted,
     required this.id,
     required this.first_name,
     required this.middle_name,
@@ -75,6 +77,7 @@ class User {
     //     fontSize: 16.0);
     return User(
         active: int.parse(json['active'].toString()),
+        is_deleted: int.parse(json['is_deleted'].toString()),
         id: json['id'],
         first_name: json['first_name'],
         middle_name: json['middle_name'],

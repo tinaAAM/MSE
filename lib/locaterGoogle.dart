@@ -126,7 +126,7 @@ class _LocaterGoogleState extends State<LocaterGoogle> {
         load = true;
       });
     });*/
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance!.addPostFrameCallback((_) {
       _getGeoLocationPosition().then((value) {
         setState(() {
           load = true;

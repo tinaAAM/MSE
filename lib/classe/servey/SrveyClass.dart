@@ -10,12 +10,12 @@ created_at	:	null
  */
 class serveyClass {
   final String id;
-  final String url_string;
+  final String? url_string;
   final String survey_id;
   final String question;
   final String question_ar;
   final String answer_type;
-  final String created_at;
+  final String? created_at;
   serveyClass(
       {required this.id,
       required this.url_string,

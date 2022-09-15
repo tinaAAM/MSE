@@ -332,7 +332,16 @@ class _LoginState extends State<Login> {
                                     //     backgroundColor: Colors.red,
                                     //     textColor: Colors.white,
                                     //     fontSize: 16.0);
-                                    if (userLogin.active == 1) {
+                                    if(userLogin.is_deleted == 1){
+                                      ErroMsg(context).snackBarWithCallback(
+                                          lang == 'en'
+                                              ? 'Account Deleted'
+                                              : 'تم حذف الحساب', () {
+                                        setState(() {
+                                          _absorbing = false;
+                                        });
+                                      });
+                                    }else if (userLogin.active == 1) {
                                       print("value of token ${value}");
                                       if (value.isEmpty || value == 'Failed') {
                                       } else {

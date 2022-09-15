@@ -26,6 +26,7 @@ import 'package:mse/corporateRegister.dart';
 import 'package:mse/distributorRegistration.dart';
 import 'package:mse/farmerRegistration.dart';
 import 'package:mse/govermentRegistration.dart';
+import 'package:mse/login.dart';
 import 'package:mse/main.dart';
 import 'package:mse/ngoRegistration.dart';
 import 'package:mse/userFunction/udateUser/otpUpdatePassword.dart';
@@ -375,7 +376,7 @@ class _updateUserInfState extends State<updateUserInf>
                             color: Colors.red,
                           )),
                           Tab(
-                              icon: Icon(Icons.edit_note_sharp,
+                              icon: Icon(Icons.note_alt,
                                   color: Colors.red)),
                           Tab(
                               icon: Icon(Icons.edit_location_outlined,
@@ -389,126 +390,157 @@ class _updateUserInfState extends State<updateUserInf>
                     padding: EdgeInsets.only(
                         left: SizeConfig.widthMultiplier! * 2.5,
                         right: SizeConfig.widthMultiplier! * 2.5),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment
-                          .center, //Center Row contents horizontally,
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                    child: Column(
                       children: [
-                        InkWell(
-                          child: Container(
-                            height: SizeConfig.heightMultiplier! * 7,
-                            width: SizeConfig.widthMultiplier! * 30,
-                            //   margin:
-                            //  const EdgeInsets.symmetric(horizontal: 50),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(40),
-                              border: Border.all(
-                                color: Color(0xffEA2127),
-                              ),
-                            ),
-                            child: Center(
-                                child: Row(
-                                    mainAxisAlignment: MainAxisAlignment
-                                        .center, //Center Row contents horizontally,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                  Text(
-                                    getLang(context, "Save"),
-                                    style: TextStyle(
-                                        color: Colors.red,
-                                        fontSize:
-                                            SizeConfig.textMultiplier! * 3,
-                                        fontWeight: FontWeight.normal,
-                                        fontFamily: 'Arial'),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment
+                              .center, //Center Row contents horizontally,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            InkWell(
+                              child: Container(
+                                height: SizeConfig.heightMultiplier! * 7,
+                                width: SizeConfig.widthMultiplier! * 30,
+                                //   margin:
+                                //  const EdgeInsets.symmetric(horizontal: 50),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(40),
+                                  border: Border.all(
+                                    color: Color(0xffEA2127),
                                   ),
-                                ])),
-                          ),
-                          onTap: () async {
-                            //accounts/submit_update_account_api
-                            if (loaded) {
-                              print(
-                                  "bbbbbbbbbbbbbbbbb _activeIndex ${_activeIndex}");
-                              showDialog(
-                                  // The user CANNOT close this dialog  by pressing outsite it
-                                  barrierDismissible: false,
-                                  context: context,
-                                  builder: (_) {
-                                    return Dialog(
-                                      // The background color
-                                      backgroundColor: Colors.white,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 20),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            // The loading indicator
-                                            CircularProgressIndicator(
-                                                color: Colors.red),
-                                            SizedBox(
-                                              height: 15,
-                                            ),
-                                            // Some text
-                                            Text(lang == 'en'
-                                                ? "Wait..."
-                                                : "انتظر..."),
-                                          ],
-                                        ),
+                                ),
+                                child: Center(
+                                    child: Row(
+                                        mainAxisAlignment: MainAxisAlignment
+                                            .center, //Center Row contents horizontally,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                      Text(
+                                        getLang(context, "Save"),
+                                        style: TextStyle(
+                                            color: Colors.red,
+                                            fontSize:
+                                                SizeConfig.textMultiplier! * 3,
+                                            fontWeight: FontWeight.normal,
+                                            fontFamily: 'Arial'),
                                       ),
-                                    );
-                                  });
+                                    ])),
+                              ),
+                              onTap: () async {
+                                //accounts/submit_update_account_api
+                                if (loaded) {
+                                  print(
+                                      "bbbbbbbbbbbbbbbbb _activeIndex ${_activeIndex}");
+                                  showDialog(
+                                      // The user CANNOT close this dialog  by pressing outsite it
+                                      barrierDismissible: false,
+                                      context: context,
+                                      builder: (_) {
+                                        return Dialog(
+                                          // The background color
+                                          backgroundColor: Colors.white,
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                vertical: 20),
+                                            child: Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                // The loading indicator
+                                                CircularProgressIndicator(
+                                                    color: Colors.red),
+                                                SizedBox(
+                                                  height: 15,
+                                                ),
+                                                // Some text
+                                                Text(lang == 'en'
+                                                    ? "Wait..."
+                                                    : "انتظر..."),
+                                              ],
+                                            ),
+                                          ),
+                                        );
+                                      });
 
-                              if (_activeIndex == 0) {
-                                if (tags.length > 0) {
-                                  for (int i = 0; i < tags.length; i++) {
-                                    var index = cropList.indexWhere((element) =>
-                                        lang == "en"
-                                            ? element.cropengname == tags[i]
-                                            : element.croparaname == tags[i]);
-                                    cropDatabase = cropDatabase +
-                                        cropList[index].cropcode +
-                                        ",";
-                                  }
-                                  final response = await http
-                                      .post(
-                                          Uri.parse(
-                                              'http://mse.mahgoubsons.com/accounts/submit_update_account_api'),
-                                          // Send authorization headers to the backend.
-                                          headers: {
-                                            "TRONGATETOKEN": token,
-                                          },
-                                          body: json.encode(
-                                            {
-                                              "first_name": name1.text,
-                                              "middle_name": name2.text,
-                                              "last_name": name3.text,
-                                              "account_type_id": index == -1
-                                                  ? userData.account_type_id
-                                                  : (index + 1).toString(),
-                                              "farm_location":
-                                                  FarmLocation.text,
-                                              "farm_size": FarmSize.text,
-                                              "crop_farm": cropDatabase
-                                            },
-                                          ))
-                                      .then((http.Response e) async {
-                                    print("e for update ${e.statusCode}");
-                                    if (e.statusCode == 200) {
+                                  if (_activeIndex == 0) {
+                                    if (tags.length > 0) {
+                                      for (int i = 0; i < tags.length; i++) {
+                                        var index = cropList.indexWhere((element) =>
+                                            lang == "en"
+                                                ? element.cropengname == tags[i]
+                                                : element.croparaname == tags[i]);
+                                        cropDatabase = cropDatabase +
+                                            cropList[index].cropcode +
+                                            ",";
+                                      }
+                                      final response = await http
+                                          .post(
+                                              Uri.parse(
+                                                  'http://mse.mahgoubsons.com/accounts/submit_update_account_api'),
+                                              // Send authorization headers to the backend.
+                                              headers: {
+                                                "TRONGATETOKEN": token,
+                                              },
+                                              body: json.encode(
+                                                {
+                                                  "first_name": name1.text,
+                                                  "middle_name": name2.text,
+                                                  "last_name": name3.text,
+                                                  "account_type_id": index == -1
+                                                      ? userData.account_type_id
+                                                      : (index + 1).toString(),
+                                                  "farm_location":
+                                                      FarmLocation.text,
+                                                  "farm_size": FarmSize.text,
+                                                  "crop_farm": cropDatabase
+                                                },
+                                              ))
+                                          .then((http.Response e) async {
+                                        print("e for update ${e.statusCode}");
+                                        if (e.statusCode == 200) {
+                                          await Future.delayed(
+                                                  const Duration(seconds: 1))
+                                              .then((value) {});
+                                          print("response.body in login ${e.body}");
+                                          setState(() {
+                                            mySharedPreferences?.setString(
+                                                "user", name1.text);
+                                            setState(() {
+                                              _absorbing = true;
+                                            });
+                                            Fluttertoast.showToast(
+                                                    msg: getLang(
+                                                        context, "Data Save"),
+                                                    toastLength: Toast.LENGTH_SHORT,
+                                                    gravity: ToastGravity.CENTER,
+                                                    timeInSecForIosWeb: 1,
+                                                    backgroundColor: Colors.red,
+                                                    textColor: Colors.white,
+                                                    fontSize: 16.0)
+                                                .whenComplete(() {
+                                              setState(() {
+                                                _absorbing = false;
+                                              });
+                                            });
+                                            Navigator.of(context).pop();
+                                          });
+                                        } else {
+                                          print("falied");
+                                        }
+                                      });
+                                    } else {
+                                      //if tags length zero
                                       await Future.delayed(
                                               const Duration(seconds: 1))
-                                          .then((value) {});
-                                      print("response.body in login ${e.body}");
-                                      setState(() {
-                                        mySharedPreferences?.setString(
-                                            "user", name1.text);
+                                          .then((value) {
                                         setState(() {
                                           _absorbing = true;
                                         });
                                         Fluttertoast.showToast(
-                                                msg: getLang(
-                                                    context, "Data Save"),
+                                                msg: lang == 'en'
+                                                    ? "Please select crops"
+                                                    : "ارجوا اختيار نوع المحصول",
                                                 toastLength: Toast.LENGTH_SHORT,
                                                 gravity: ToastGravity.CENTER,
                                                 timeInSecForIosWeb: 1,
@@ -522,70 +554,44 @@ class _updateUserInfState extends State<updateUserInf>
                                         });
                                         Navigator.of(context).pop();
                                       });
-                                    } else {
-                                      print("falied");
                                     }
-                                  });
-                                } else {
-                                  //if tags length zero
-                                  await Future.delayed(
-                                          const Duration(seconds: 1))
-                                      .then((value) {
-                                    setState(() {
-                                      _absorbing = true;
-                                    });
-                                    Fluttertoast.showToast(
-                                            msg: lang == 'en'
-                                                ? "Please select crops"
-                                                : "ارجوا اختيار نوع المحصول",
-                                            toastLength: Toast.LENGTH_SHORT,
-                                            gravity: ToastGravity.CENTER,
-                                            timeInSecForIosWeb: 1,
-                                            backgroundColor: Colors.red,
-                                            textColor: Colors.white,
-                                            fontSize: 16.0)
-                                        .whenComplete(() {
-                                      setState(() {
-                                        _absorbing = false;
-                                      });
-                                    });
-                                    Navigator.of(context).pop();
-                                  });
+                                  } else {
+                                    if (_activeIndex == 1) {}
+                                  }
                                 }
-                              } else {
-                                if (_activeIndex == 1) {}
-                              }
-                            }
-                          },
-                        ),
-                        Spacer(),
-                        InkWell(
-                          child: Container(
-                            height: SizeConfig.heightMultiplier! * 7,
-                            width: SizeConfig.widthMultiplier! * 60,
-                            //   margin:
-                            //  const EdgeInsets.symmetric(horizontal: 50),
-                            decoration: BoxDecoration(
-                              color: Color(0xffEA2127),
-                              borderRadius: BorderRadius.circular(40),
+                              },
                             ),
-                            child: Center(
-                              child: Text(
-                                getLang(context, "Home"),
-                                style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: SizeConfig.textMultiplier! * 2,
-                                    fontWeight: FontWeight.normal,
-                                    fontFamily: 'Arial'),
+                            Spacer(),
+                            InkWell(
+                              child: Container(
+                                height: SizeConfig.heightMultiplier! * 7,
+                                width: SizeConfig.widthMultiplier! * 60,
+                                //   margin:
+                                //  const EdgeInsets.symmetric(horizontal: 50),
+                                decoration: BoxDecoration(
+                                  color: Color(0xffEA2127),
+                                  borderRadius: BorderRadius.circular(40),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    getLang(context, "Home"),
+                                    style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: SizeConfig.textMultiplier! * 2,
+                                        fontWeight: FontWeight.normal,
+                                        fontFamily: 'Arial'),
+                                  ),
+                                ),
                               ),
+                              onTap: () {
+                                Navigator.of(context).pushAndRemoveUntil(
+                                    MaterialPageRoute(builder: (context) => Dash()),
+                                    (route) => false);
+                              },
                             ),
-                          ),
-                          onTap: () {
-                            Navigator.of(context).pushAndRemoveUntil(
-                                MaterialPageRoute(builder: (context) => Dash()),
-                                (route) => false);
-                          },
+                          ],
                         ),
+
                       ],
                     ),
                   ),
@@ -2154,7 +2160,62 @@ class _updateUserInfState extends State<updateUserInf>
                           }
                         },
                       ),
+
+
                     ]))),
+            //delete account
+            InkWell(
+              child: //
+              Text(
+                getLang(context, "delete account"),
+                style: TextStyle(
+                    color: Colors.red,
+                    fontSize: SizeConfig.textMultiplier! * 1.5,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'Arial'),
+              ),
+              onTap: () async {
+                final response = await http.get(
+                  Uri.parse(
+                      'http://mse.mahgoubsons.com/accounts/delete_account_api'),
+                    headers: {
+                      "TRONGATETOKEN": token,
+                    }
+                );
+                print(response.statusCode);
+                if (response.statusCode == 200) {
+                  print("response.body ${response.body}");
+
+                  mySharedPreferences?.setBool('login', false);
+
+                  Navigator.of(context).pushAndRemoveUntil(
+                      MaterialPageRoute(
+                          builder: (context) => SplashScreen()),
+                          (route) => false);
+
+                  /*
+                            Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(
+                                    builder: (context) => OtpUpdateRequest(
+                                          SmsKey: response.body.toString(),
+                                          Mobile: userData.mobile_number,
+                                        )),
+                                (route) => false);
+                            */
+                } else {
+                  setState(() {
+                    _absorbing = true;
+                  });
+                  ErroMsg(context).snackBarWithCallback(
+                      'Faild in create OTP contact customer service',
+                          () {
+                        setState(() {
+                          _absorbing = false;
+                        });
+                      });
+                }
+              },
+            ),
             //dBox
             //Row
           ], //<Widget>[]

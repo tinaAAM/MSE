@@ -217,7 +217,7 @@ class _MachState extends State<Mach> {
   //=============================
   void change(String search) {
     if (search.length > 1) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
+      WidgetsBinding.instance!.addPostFrameCallback((_) {
         //   print(this._IsSearching);
         searchtext.text = search;
         //  print(searchtext.text);
