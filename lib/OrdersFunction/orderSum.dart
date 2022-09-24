@@ -708,12 +708,12 @@ class _OrderSumState extends State<OrderSum> {
                                         children: [
                                   Container(
                                       //color: Colors.amber,
-                                      height: SizeConfig.heightMultiplier! * 20,
+                                      height: SizeConfig.heightMultiplier! * 22,
                                       width: SizeConfig.widthMultiplier! * 100,
                                       child: Container(
                                         //   color: Colors.red,
                                         height:
-                                            SizeConfig.heightMultiplier! * 20,
+                                            SizeConfig.heightMultiplier! * 22,
                                         width: SizeConfig.widthMultiplier! * 50,
                                         child: PageView.builder(
                                           padEnds: false,
@@ -892,7 +892,9 @@ class _OrderSumState extends State<OrderSum> {
                                                                               Align(
                                                                                 alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
                                                                                 child: Text(
-                                                                                  "Price : "+formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                    lang == 'ar' ? "السعر : "+formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG" :
+                                                                                    "Price : "+formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG"
+                                                                                  ,
                                                                                   //"Tax : " + formatter.format(double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty)) + " SDG",
                                                                                   style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
                                                                                 ),
@@ -900,7 +902,10 @@ class _OrderSumState extends State<OrderSum> {
                                                                               Align(
                                                                                 alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
                                                                                 child: Text(
-                                                                                  "Tax : " + formatter.format(tax) + " SDG",
+                                                                                    lang == 'ar' ?
+                                                                                  "الضريبة : " + formatter.format(tax) + " SDG":
+                                                                                  "Tax : " + formatter.format(tax) + " SDG"
+                                                                                  ,
                                                                                   //"Tax : " + formatter.format(double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty)) + " SDG",
                                                                                   style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
                                                                                 ),
@@ -909,7 +914,10 @@ class _OrderSumState extends State<OrderSum> {
                                                                               Align(
                                                                                 alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
                                                                                 child: Text(
-                                                                                  "Total : " + formatter.format(total) + " SDG",
+                                                                                    lang == 'ar'?
+                                                                                  "الاجمالي : " + formatter.format(total) + " SDG":
+                                                                                  "Total : " + formatter.format(total) + " SDG"
+                                                                                  ,
                                                                                   //"Total : " + formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG",
                                                                                   style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
                                                                                 ),

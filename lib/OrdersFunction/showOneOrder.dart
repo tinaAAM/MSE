@@ -230,7 +230,10 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                           margin: EdgeInsets.all(10),
                                           alignment: Alignment.center,
                                           child: Text(
-                                            "Shipping : "+"${myOrder.first.mc_shipping} SDG",
+                                            lang == 'ar' ?
+                                            "الشحن : "+" ${myOrder.first.mc_shipping} SDG":
+                                            "Shipping : "+" ${myOrder.first.mc_shipping} SDG"
+                                            ,
                                             style: TextStyle(
                                                 color: Color(0xff707071),
                                                 fontSize:
@@ -296,7 +299,7 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                               ),
                               Container(
                                   //  color: Colors.red,
-                                  height: SizeConfig.heightMultiplier! * 20,
+                                  height: SizeConfig.heightMultiplier! * 25,
                                   width: SizeConfig.widthMultiplier! * 100,
                                   child: PageView.builder(
                                       padEnds: false,
@@ -511,8 +514,9 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                               : 0),
                                                                       child:
                                                                           Text(
-                                                                        formatter.format(double.parse(myOrder.first.items[i].price)) +
-                                                                            "  SDG",
+                                                                              lang == 'ar' ?
+                                                                            "السعر : " + formatter.format(double.parse(myOrder.first.items[i].price)) + " SDG" :
+                                                                            "Price : " + formatter.format(double.parse(myOrder.first.items[i].price)) + " SDG",
                                                                         style: TextStyle(
                                                                             color: Colors
                                                                                 .black,
@@ -539,8 +543,9 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                               : 0),
                                                                       child:
                                                                           Text(
-                                                                        "Tax : "+formatter.format(double.parse(myOrder.first.items[i].tax_price)) +
-                                                                            "  SDG",
+                                                                              lang == 'ar'?
+                                                                        "الضريبة : "+formatter.format(double.parse(myOrder.first.items[i].tax_price)) + " SDG":
+                                                                        "Tax : "+formatter.format(double.parse(myOrder.first.items[i].tax_price)) + " SDG",
                                                                         style: TextStyle(
                                                                             color: Colors
                                                                                 .black,
@@ -568,8 +573,10 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                               : 0),
                                                                       child:
                                                                           Text(
-                                                                        "Total : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) +
-                                                                            "  SDG",
+                                                                              lang == 'ar' ?
+                                                                        "الاجمالي : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) + " SDG":
+                                                                        "Total : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) + " SDG"
+                                                                            ,
                                                                         style: TextStyle(
                                                                             color: Colors
                                                                                 .black,
