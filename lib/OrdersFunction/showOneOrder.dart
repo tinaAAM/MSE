@@ -493,6 +493,35 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                                 FontWeight.normal),
                                                                       ),
                                                                     ),
+                                                                    Container(
+                                                                      alignment: lang ==
+                                                                          'en'
+                                                                          ? Alignment
+                                                                          .centerLeft
+                                                                          : Alignment
+                                                                          .centerRight,
+                                                                      margin: EdgeInsets.only(
+                                                                          left: lang == 'en'
+                                                                              ? SizeConfig.heightMultiplier! *
+                                                                              2.2
+                                                                              : 0,
+                                                                          right: lang == 'ar'
+                                                                              ? SizeConfig.heightMultiplier! * 2.2
+                                                                              : 0),
+                                                                      child:
+                                                                      Text(
+                                                                        lang == 'en'
+                                                                            ? "Quantity ${myOrder.first.items[i].item_qty}"
+                                                                            : "الكمية ${myOrder.first.items[i].item_qty}",
+                                                                        style: TextStyle(
+                                                                            color: Colors
+                                                                                .red,
+                                                                            fontSize: SizeConfig.textMultiplier! *
+                                                                                1.5,
+                                                                            fontWeight:
+                                                                            FontWeight.bold),
+                                                                      ),
+                                                                    ),
                                                                     SizedBox(
                                                                       height: SizeConfig
                                                                           .heightMultiplier,
@@ -515,8 +544,8 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                       child:
                                                                           Text(
                                                                               lang == 'ar' ?
-                                                                            "السعر : " + formatter.format(double.parse(myOrder.first.items[i].price)) + " SDG" :
-                                                                            "Price : " + formatter.format(double.parse(myOrder.first.items[i].price)) + " SDG",
+                                                                            "السعر : " + formatter.format(double.parse(myOrder.first.items[i].price) * int.parse(myOrder.first.items[i].item_qty)) + " SDG" :
+                                                                            "Price : " + formatter.format(double.parse(myOrder.first.items[i].price) * int.parse(myOrder.first.items[i].item_qty)) + " SDG",
                                                                         style: TextStyle(
                                                                             color: Colors
                                                                                 .black,
@@ -544,8 +573,8 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                       child:
                                                                           Text(
                                                                               lang == 'ar'?
-                                                                        "الضريبة : "+formatter.format(double.parse(myOrder.first.items[i].tax_price)) + " SDG":
-                                                                        "Tax : "+formatter.format(double.parse(myOrder.first.items[i].tax_price)) + " SDG",
+                                                                        "الضريبة : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) * int.parse(myOrder.first.items[i].item_qty)) + " SDG":
+                                                                        "Tax : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) * int.parse(myOrder.first.items[i].item_qty)) + " SDG",
                                                                         style: TextStyle(
                                                                             color: Colors
                                                                                 .black,
@@ -574,8 +603,8 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                       child:
                                                                           Text(
                                                                               lang == 'ar' ?
-                                                                        "الاجمالي : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) + " SDG":
-                                                                        "Total : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) + " SDG"
+                                                                        "الاجمالي : "+formatter.format((double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) * int.parse(myOrder.first.items[i].item_qty)) + " SDG":
+                                                                        "Total : "+formatter.format((double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) * int.parse(myOrder.first.items[i].item_qty)) + " SDG"
                                                                             ,
                                                                         style: TextStyle(
                                                                             color: Colors
@@ -586,35 +615,7 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                                 FontWeight.bold),
                                                                       ),
                                                                     ),
-                                                                    Container(
-                                                                      alignment: lang ==
-                                                                              'en'
-                                                                          ? Alignment
-                                                                              .centerLeft
-                                                                          : Alignment
-                                                                              .centerRight,
-                                                                      margin: EdgeInsets.only(
-                                                                          left: lang == 'en'
-                                                                              ? SizeConfig.heightMultiplier! *
-                                                                                  2.2
-                                                                              : 0,
-                                                                          right: lang == 'ar'
-                                                                              ? SizeConfig.heightMultiplier! * 2.2
-                                                                              : 0),
-                                                                      child:
-                                                                          Text(
-                                                                        lang == 'en'
-                                                                            ? "Quantity ${myOrder.first.items[i].item_qty}"
-                                                                            : "الكمية ${myOrder.first.items[i].item_qty}",
-                                                                        style: TextStyle(
-                                                                            color: Colors
-                                                                                .red,
-                                                                            fontSize: SizeConfig.textMultiplier! *
-                                                                                1.5,
-                                                                            fontWeight:
-                                                                                FontWeight.bold),
-                                                                      ),
-                                                                    ),
+
                                                                   ]),
                                                             ),
                                                           )

@@ -388,15 +388,12 @@ class _GrideviewState extends State<Grideview> with TickerProviderStateMixin {
                                         child: //SizedBox
                                             Text(
                                           lang == 'en'
-                                              ? widget.item[index]
-                                                  .category_name_english
+                                              ? widget.item[index].category_name_english!
                                               : (widget
-                                                          .item[index]
-                                                          .category_name_arabic
-                                                          .length >
+                                                          .item[index].category_name_arabic!.length >
                                                       1
                                                   ? widget.item[index]
-                                                      .category_name_arabic
+                                                      .category_name_arabic!
                                                   : "No Arbic name"),
                                           style: TextStyle(
                                               color: Colors.black,

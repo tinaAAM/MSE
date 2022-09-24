@@ -7,7 +7,7 @@ class CartItemClass {
   final String item_id;
   final String code;
   final String item_qty;
-  final String promo_code_id;
+  final String? promo_code_id;
   final String percentage;
   final String tax_persengae;
 

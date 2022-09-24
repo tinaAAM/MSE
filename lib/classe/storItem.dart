@@ -27,13 +27,13 @@ class StoreItem {
   final String item_code;
   final String? category_id;
   final String price;
-  final String category_url_string;
+  final String? category_url_string;
   final String brand_code;
   final String brand_name_en;
   final String brand_name_ar;
   final String available_qty;
-  final String category_name_english;
-  final String category_name_arabic;
+  final String? category_name_english;
+  final String? category_name_arabic;
   final String picture_path;
   final String picture_file_name;
 
