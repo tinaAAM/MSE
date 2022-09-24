@@ -35,6 +35,7 @@ import 'package:mse/userFunction/newUser/otpNewuser.dart';
 import 'package:readmore/readmore.dart';
 import '../../E_comerce.dart';
 import '../../applocal.dart';
+import '../../classe/cropdiseasesClassUdateuser.dart';
 import '../../classe/userType.dart';
 import '../../main.dart';
 import 'dart:ui' as ui;
@@ -84,6 +85,7 @@ class _RegisterState extends State<Register> {
   String? selectedValue;
   String? selectedValue1;
   int index = -1;
+
   //==================location
   Position? position;
   late String location;
@@ -152,6 +154,7 @@ class _RegisterState extends State<Register> {
 
 //http://mse.mahgoubsons.com/api/get/account_types
   List<UserType> userTypeRecorde = [];
+
   Future<List<UserType>> fetchuserType() async {
     final response = await http
         .get(Uri.parse('http://mse.mahgoubsons.com/api/get/account_types'));
@@ -184,6 +187,7 @@ class _RegisterState extends State<Register> {
   final List<String> error = [];
   late ErrorM errorMsg;
   String description = "";
+
   Future<List<String>> fetchCreate(String cropDatabaseSave) async {
     print(
         '000000000000000000Adress ${Address} iuyiyiyiyiyiyiyiy(Area.text ++ State.text +  + Region.text)${(Area.text + ',' + State.text + ',' + Region.text)}');
@@ -253,10 +257,11 @@ class _RegisterState extends State<Register> {
   }
 
   List<String> crop = [];
-  List<CropClassUpdate> cropList = [];
+  List<CropdiseasesClassUpdate> cropList = [];
   String cropDatabase = "";
   List<AddressCities> addressCities = [];
   bool loaded = false;
+
   @override
   void initState() {
     super.initState();
@@ -274,9 +279,9 @@ class _RegisterState extends State<Register> {
         for (int i = 0; i < value.length; i++) {
           cropList.add(value[i]);
           if (lang == 'en')
-            crop.add(value[i].cropengname);
+            crop.add(value[i].cengname);
           else
-            crop.add(value[i].croparaname);
+            crop.add(value[i].caraname);
         }
       });
       AddressCityApi().fetchCities().then(((value) {
@@ -350,12 +355,12 @@ class _RegisterState extends State<Register> {
                     });
                     for (int i = 0; i < tags.length; i++) {
                       var index = cropList.indexWhere((element) => lang == "en"
-                          ? element.cropengname == tags[i]
-                          : element.croparaname == tags[i]);
+                          ? element.cengname == tags[i]
+                          : element.caraname == tags[i]);
                       cropDatabase =
-                          cropDatabase + cropList[index].cropcode + ",";
+                          cropDatabase + cropList[index].id + ",";
                       print(
-                          "cropList[index + 1].cropcode ${cropList[index].cropcode}");
+                          "cropList[index + 1].cropcode ${cropList[index].id}");
                     }
                     print("cropDatabase${cropDatabase}");
                   }
@@ -410,8 +415,8 @@ class _RegisterState extends State<Register> {
                             flex: 3,
                             fit: FlexFit.loose,
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment
-                                  .start, //Center Row contents horizontally,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              //Center Row contents horizontally,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: <Widget>[
                                 Container(
@@ -424,8 +429,9 @@ class _RegisterState extends State<Register> {
                                   ),
 
                                   child: Column(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      //Center Row contents horizontally,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
@@ -497,8 +503,8 @@ class _RegisterState extends State<Register> {
                             Padding(
                               padding: EdgeInsets.only(left: 5),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment
-                                    .start, //Center Row contents horizontally,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                //Center Row contents horizontally,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Expanded(
@@ -565,8 +571,8 @@ class _RegisterState extends State<Register> {
                                 height: SizeConfig.heightMultiplier! * 8,
                                 width: SizeConfig.widthMultiplier! * 100,
                                 child: Row(
-                                    mainAxisAlignment: MainAxisAlignment
-                                        .start, //Center Row contents horizontally,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    //Center Row contents horizontally,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
@@ -587,9 +593,10 @@ class _RegisterState extends State<Register> {
                                             border: Border.all(
                                                 color: firstName
                                                     ? const Color(0xffD5D3D3)
-                                                    : Colors
-                                                        .red, // set border color
-                                                width: 1.5), // set border width
+                                                    : Colors.red,
+                                                // set border color
+                                                width: 1.5),
+                                            // set border width
                                             borderRadius: const BorderRadius
                                                     .all(
                                                 Radius.circular(
@@ -680,9 +687,10 @@ class _RegisterState extends State<Register> {
                                           border: Border.all(
                                               color: secondName
                                                   ? const Color(0xffD5D3D3)
-                                                  : Colors
-                                                      .red, // set border color
-                                              width: 1.5), // set border width
+                                                  : Colors.red,
+                                              // set border color
+                                              width: 1.5),
+                                          // set border width
                                           borderRadius: const BorderRadius.all(
                                               Radius.circular(
                                                   10.0)), // set rounded corner radius
@@ -767,9 +775,10 @@ class _RegisterState extends State<Register> {
                                           border: Border.all(
                                               color: thirdName
                                                   ? const Color(0xffD5D3D3)
-                                                  : Colors
-                                                      .red, // set border color
-                                              width: 1.5), // set border width
+                                                  : Colors.red,
+                                              // set border color
+                                              width: 1.5),
+                                          // set border width
                                           borderRadius: const BorderRadius.all(
                                               Radius.circular(
                                                   10.0)), // set rounded corner radius
@@ -846,8 +855,8 @@ class _RegisterState extends State<Register> {
                             height: SizeConfig.heightMultiplier! * 1.5,
                           ),
                           Row(
-                              mainAxisAlignment: MainAxisAlignment
-                                  .center, //Center Row contents horizontally,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              //Center Row contents horizontally,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Expanded(
@@ -862,7 +871,8 @@ class _RegisterState extends State<Register> {
                                       border: Border.all(
                                           color: userType
                                               ? const Color(0xffD5D3D3)
-                                              : Colors.red, // set border color
+                                              : Colors.red,
+                                          // set border color
                                           width: 1.5), // set border width
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(
@@ -1019,8 +1029,8 @@ class _RegisterState extends State<Register> {
                             height: SizeConfig.heightMultiplier! * 1.5,
                           ),
                           Row(
-                              mainAxisAlignment: MainAxisAlignment
-                                  .center, //Center Row contents horizontally,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              //Center Row contents horizontally,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Expanded(
@@ -1035,7 +1045,8 @@ class _RegisterState extends State<Register> {
                                       border: Border.all(
                                           color: City
                                               ? const Color(0xffD5D3D3)
-                                              : Colors.red, // set border color
+                                              : Colors.red,
+                                          // set border color
                                           width: 1.5), // set border width
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(
@@ -1057,7 +1068,7 @@ class _RegisterState extends State<Register> {
                                                 ),
                                                 Expanded(
                                                   child: Text(
-                                                    getLang(context, "City"),
+                                                    getLang(context, "State"),
                                                     style: TextStyle(
                                                         color:
                                                             Color(0xff707070),
@@ -1282,7 +1293,8 @@ class _RegisterState extends State<Register> {
                                     inputFormatters: <TextInputFormatter>[
                                       LengthLimitingTextInputFormatter(12),
                                       FilteringTextInputFormatter.digitsOnly
-                                    ], // Only numbers can be entered
+                                    ],
+                                    // Only numbers can be entered
                                     textAlign: TextAlign.left,
                                     style: TextStyle(
                                       color: Colors.black,
@@ -1317,14 +1329,14 @@ class _RegisterState extends State<Register> {
                                 ),
                               ),*/
                                       hintStyle: TextStyle(
-                                        color: Color(0xff707070),
+                                        color: Color(0xffC1C1C1),
                                         fontSize:
                                             SizeConfig.textMultiplier! * 1.5,
                                         fontFamily: "Arial",
                                         fontWeight: FontWeight.normal,
                                       ),
-                                      border: InputBorder.none,
-                                      hintText: "249",
+                                      hintText:
+                                          getLang(context, "Mobile Number 249"),
                                     ),
 
                                     onSaved: (value) {
@@ -1887,8 +1899,8 @@ class _RegisterState extends State<Register> {
                                   ]))),
 
                           Row(
-                              mainAxisAlignment: MainAxisAlignment
-                                  .start, //Center Row contents horizontally,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              //Center Row contents horizontally,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Expanded(
@@ -1902,8 +1914,8 @@ class _RegisterState extends State<Register> {
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       border: Border.all(
-                                          color: const Color(
-                                              0xffD5D3D3), // set border color
+                                          color: const Color(0xffD5D3D3),
+                                          // set border color
                                           width: 1.5), // set border width
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(
@@ -1951,8 +1963,8 @@ class _RegisterState extends State<Register> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     border: Border.all(
-                                        color: const Color(
-                                            0xffD5D3D3), // set border color
+                                        color: const Color(0xffD5D3D3),
+                                        // set border color
                                         width: 1.5), // set border width
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(
@@ -1999,8 +2011,8 @@ class _RegisterState extends State<Register> {
                                     decoration: BoxDecoration(
                                       color: Colors.white,
                                       border: Border.all(
-                                          color: const Color(
-                                              0xffD5D3D3), // set border color
+                                          color: const Color(0xffD5D3D3),
+                                          // set border color
                                           width: 1.5), // set border width
                                       borderRadius: const BorderRadius.all(
                                           Radius.circular(
@@ -2056,7 +2068,8 @@ class _RegisterState extends State<Register> {
                                     border: Border.all(
                                         color: farmlocationFlag
                                             ? Color(0xffD5D3D3)
-                                            : Colors.red, // set border color
+                                            : Colors.red,
+                                        // set border color
                                         width: 1.5), // set border width
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(
@@ -2139,7 +2152,8 @@ class _RegisterState extends State<Register> {
                                     border: Border.all(
                                         color: farmSizeFlag
                                             ? const Color(0xffD5D3D3)
-                                            : Colors.red, // set border color
+                                            : Colors.red,
+                                        // set border color
                                         width: 1.5), // set border width
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(
@@ -2219,8 +2233,8 @@ class _RegisterState extends State<Register> {
                             height: SizeConfig.heightMultiplier! * 2.5,
                           ),
                           Row(
-                              mainAxisAlignment: MainAxisAlignment
-                                  .start, //Center Row contents horizontally,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              //Center Row contents horizontally,
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Expanded(

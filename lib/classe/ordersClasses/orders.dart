@@ -34,13 +34,20 @@ class Items {
   final String item_name_arabic;
   final String price;
   final String item_qty;
+  final String persengae;
+  final String tax_price;
+  final String tax_persengae;
   Items(
       {required this.item_id,
       required this.item_code,
       required this.item_name_english,
       required this.item_name_arabic,
       required this.price,
-      required this.item_qty});
+      required this.item_qty,
+      required this.persengae,
+      required this.tax_price,
+      required this.tax_persengae
+      });
   factory Items.fromJson(Map<String, dynamic> json) {
     return Items(
         item_id: json['item_id'],
@@ -48,7 +55,11 @@ class Items {
         item_name_english: json['item_name_english'],
         item_name_arabic: json['item_name_arabic'],
         price: json['price'],
-        item_qty: json['item_qty']);
+        item_qty: json['item_qty'],
+        persengae: json['persengae'],
+        tax_price: json['tax_price'],
+        tax_persengae: json['tax_persengae']
+    );
   }
 }
 

@@ -9,6 +9,8 @@ class CartItemClass {
   final String item_qty;
   final String promo_code_id;
   final String percentage;
+  final String tax_persengae;
+
   CartItemClass({
     required this.id,
     required this.item_name_english,
@@ -20,6 +22,7 @@ class CartItemClass {
     required this.item_qty,
     required this.promo_code_id,
     required this.percentage,
+    required this.tax_persengae,
   });
 
   factory CartItemClass.fromJson(Map<String, dynamic> json) {
@@ -33,6 +36,8 @@ class CartItemClass {
         item_qty: json['item_qty'],
         price: json['price'],
         promo_code_id: json['promo_code_id'],
-        percentage: json['persengae'].toString());
+        percentage: json['persengae'].toString(),
+        tax_persengae: json['tax_persengae']
+    );
   }
 }

@@ -31,6 +31,8 @@ import 'package:mse/main.dart';
 import 'package:mse/ngoRegistration.dart';
 import 'package:mse/userFunction/udateUser/otpUpdatePassword.dart';
 
+import '../../classe/cropdiseasesClassUdateuser.dart';
+
 class updateUserInf extends StatefulWidget {
   const updateUserInf({Key? key}) : super(key: key);
 
@@ -68,7 +70,7 @@ class _updateUserInfState extends State<updateUserInf>
   List<String> tags = [];
   bool cropFlage = true;
   List<String> crop = [];
-  List<CropClassUpdate> cropList = [];
+  List<CropdiseasesClassUpdate> cropList = [];
   String cropDatabase = "";
   //==================user type
   final GlobalKey dropdownKey = GlobalKey();
@@ -296,9 +298,9 @@ class _updateUserInfState extends State<updateUserInf>
                   for (int i = 0; i < value.length; i++) {
                     cropList.add(value[i]);
                     if (lang == 'en')
-                      crop.add(value[i].cropengname);
+                      crop.add(value[i].cengname);
                     else
-                      crop.add(value[i].croparaname);
+                      crop.add(value[i].caraname);
                   }
                 });
               }).then((value) {
@@ -306,7 +308,7 @@ class _updateUserInfState extends State<updateUserInf>
                   List<String> clist = userData.crop_farm.split(",");
                   for (int i = 0; i < clist.length; i++) {
                     var index = cropList
-                        .indexWhere((element) => element.cropcode == clist[i]);
+                        .indexWhere((element) => element.id == clist[i]);
                     tags.add(crop[index]);
                   }
                 });
@@ -468,10 +470,10 @@ class _updateUserInfState extends State<updateUserInf>
                                       for (int i = 0; i < tags.length; i++) {
                                         var index = cropList.indexWhere((element) =>
                                             lang == "en"
-                                                ? element.cropengname == tags[i]
-                                                : element.croparaname == tags[i]);
+                                                ? element.cengname == tags[i]
+                                                : element.caraname == tags[i]);
                                         cropDatabase = cropDatabase +
-                                            cropList[index].cropcode +
+                                            cropList[index].id +
                                             ",";
                                       }
                                       final response = await http

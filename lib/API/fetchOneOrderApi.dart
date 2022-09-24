@@ -14,16 +14,17 @@ class FetchOneOrderApi {
       },
     ).then((http.Response e) {
       if (e.statusCode == 200) {
+        print("id: " +id);
+        print("Token: " +token);
         print("e.body my order ${json.decode(e.body)}");
         var values = json.decode(e.body);
         for (int i = 0; i < values.length; i++) {
-          print("e.body values ${values[i]}  ");
-          print(
-              "e.body values ${Order.fromJson(values[i]).order_ref} id ${id} ");
+          //print("e.body values ${values[i]}  ");
+          //print("e.body values ${Order.fromJson(values[i]).order_ref} id ${id} ");
 
           if (id == Order.fromJson(values[i]).order_ref) {
             order.add(Order.fromJson(values[i]));
-            print("order.first.id ${order.first.id}");
+            //print("order.first.id ${order.first.id}");
           }
         }
         /*  Map<String, dynamic> map = values;

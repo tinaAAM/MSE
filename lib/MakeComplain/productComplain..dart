@@ -100,6 +100,12 @@ class _productComplainState extends State<productComplain> {
     setState(() {
       _image = File(image!.path);
     });
+
+    if (_image != null) {
+      print('image selected');
+    } else {
+      print("No image selected");
+    }
   }
 
   Future getIamgG() async {

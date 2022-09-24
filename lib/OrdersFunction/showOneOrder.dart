@@ -30,6 +30,7 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
     FetchOneOrderApi().fetchOrder(widget.token, widget.id).then((value) {
       setState(() {
         print("value ${value.first.id}");
+        //print("value ${Order.fromJson(value.first.)}");
         myOrder.add(value.first);
         loaded = true;
         lang = mySharedPreferences!.getString('lang');
@@ -220,6 +221,24 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                           ))),
                                 ],
                               ),
+                              double.parse(myOrder.first.mc_shipping) > 0 ?
+                              Row(
+                                children: [
+                                  Expanded(
+                                      child: Container(
+                                          color: Colors.white,
+                                          margin: EdgeInsets.all(10),
+                                          alignment: Alignment.center,
+                                          child: Text(
+                                            "Shipping : "+"${myOrder.first.mc_shipping} SDG",
+                                            style: TextStyle(
+                                                color: Color(0xff707071),
+                                                fontSize:
+                                                    SizeConfig.textMultiplier! *
+                                                        1.8),
+                                          ))),
+                                ],
+                              ):Container(),
                               Row(
                                 children: [
                                   Expanded(
@@ -493,6 +512,63 @@ class _ShowOneOrderState extends State<ShowOneOrder> {
                                                                       child:
                                                                           Text(
                                                                         formatter.format(double.parse(myOrder.first.items[i].price)) +
+                                                                            "  SDG",
+                                                                        style: TextStyle(
+                                                                            color: Colors
+                                                                                .black,
+                                                                            fontSize: SizeConfig.textMultiplier! *
+                                                                                1.4,
+                                                                            fontWeight:
+                                                                                FontWeight.bold),
+                                                                      ),
+                                                                    ),
+                                                                    Container(
+                                                                      alignment: lang ==
+                                                                              'en'
+                                                                          ? Alignment
+                                                                              .centerLeft
+                                                                          : Alignment
+                                                                              .centerRight,
+                                                                      margin: EdgeInsets.only(
+                                                                          left: lang == 'en'
+                                                                              ? SizeConfig.heightMultiplier! *
+                                                                                  2.2
+                                                                              : 0,
+                                                                          right: lang == 'ar'
+                                                                              ? SizeConfig.heightMultiplier! * 2.2
+                                                                              : 0),
+                                                                      child:
+                                                                          Text(
+                                                                        "Tax : "+formatter.format(double.parse(myOrder.first.items[i].tax_price)) +
+                                                                            "  SDG",
+                                                                        style: TextStyle(
+                                                                            color: Colors
+                                                                                .black,
+                                                                            fontSize: SizeConfig.textMultiplier! *
+                                                                                1.4,
+                                                                            fontWeight:
+                                                                                FontWeight.bold),
+                                                                      ),
+                                                                    ),
+                                                                    Divider(thickness: 1),
+                                                                    Container(
+                                                                      alignment: lang ==
+                                                                              'en'
+                                                                          ? Alignment
+                                                                              .centerLeft
+                                                                          : Alignment
+                                                                              .centerRight,
+                                                                      margin: EdgeInsets.only(
+                                                                          left: lang == 'en'
+                                                                              ? SizeConfig.heightMultiplier! *
+                                                                                  2.2
+                                                                              : 0,
+                                                                          right: lang == 'ar'
+                                                                              ? SizeConfig.heightMultiplier! * 2.2
+                                                                              : 0),
+                                                                      child:
+                                                                          Text(
+                                                                        "Total : "+formatter.format(double.parse(myOrder.first.items[i].tax_price) + double.parse(myOrder.first.items[i].price)) +
                                                                             "  SDG",
                                                                         style: TextStyle(
                                                                             color: Colors

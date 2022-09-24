@@ -44,8 +44,8 @@
     "optional":"Optional",
     "tap to get the current location":"Tap for current location",
     "Area":"Area",
-    "State":"City",
-    "Region":"State",
+    "State":"State",
+    "Region":"Region",
     "Continuous registration as a farmer":"Register as a Farmer",
     "First Name / Second Name / Third / Last":"Full Name",
     "Gender":"Gender",
@@ -286,5 +286,6 @@
     "Rate":"Select Rate",
     "Select Answer":"Select Answer",
     "Submint":"Submint",
-    "delete account":"Delete Account"
+    "delete account":"Delete Account",
+    "Mobile Number 249":"Mobile Number 249"
 }

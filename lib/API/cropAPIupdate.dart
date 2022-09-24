@@ -5,12 +5,14 @@ import 'dart:io';
 import 'package:mse/classe/cropClass.dart';
 import 'package:mse/classe/cropClassUdateuser.dart';
 
+import '../classe/cropdiseasesClassUdateuser.dart';
+
 class CropApiUpdate {
   /**http://mse.mahgoubsons.com/api/get/crops */
-  Future<List<CropClassUpdate>> fetchCrop() async {
-    List<CropClassUpdate> crop = [];
+  Future<List<CropdiseasesClassUpdate>> fetchCrop() async {
+    List<CropdiseasesClassUpdate> crop = [];
     final response = await http.get(
-      Uri.parse('http://mse.mahgoubsons.com/api/get/crops'),
+      Uri.parse('http://mse.mahgoubsons.com/api/get/cropdiseases'),
     );
 
     if (response.statusCode == 200) {
@@ -23,7 +25,7 @@ class CropApiUpdate {
         for (int i = 0; i < values.length; i++) {
           if (values[i] != null) {
             Map<String, dynamic> map = values[i];
-            crop.add(CropClassUpdate.fromJson(map));
+            crop.add(CropdiseasesClassUpdate.fromJson(map));
           }
         }
       }

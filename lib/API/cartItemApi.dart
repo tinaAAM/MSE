@@ -6,6 +6,7 @@ import 'package:mse/classe/addStoreBaskey.dart';
 import 'package:mse/classe/cartItemClass.dart';
 
 class CartItemAPI {
+
   final String token;
   CartItemAPI({required this.token});
   Future<List<CartItemClass>> fetchCart() async {
@@ -18,6 +19,8 @@ class CartItemAPI {
     );
 
     if (response.statusCode == 200) {
+
+      print("cart for user : " + response.body);
       // If the call to the server was successful, parse the JSON
       // List<dynamic> values = <dynamic>[];
 

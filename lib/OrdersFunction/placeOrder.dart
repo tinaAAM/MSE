@@ -94,7 +94,10 @@ class _PlaceOrderState extends State<PlaceOrder> {
         setState(() {
           for (int i = 0; i < value.length; i++) {
             MyCart.add(value[i]);
-            total = total +
+
+            double tax = double.parse(value[i].price) * (double.parse(value[i].tax_persengae) / 100)  * double.parse(value[i].item_qty);
+
+            total = total + tax +
                 ((double.parse(MyCart[i].price) *
                         double.parse(MyCart[i].item_qty)) -
                     ((double.parse(MyCart[i].price) *
@@ -581,6 +584,8 @@ class _PlaceOrderState extends State<PlaceOrder> {
                                                 }),
                                             itemCount: MyCart.length,
                                             itemBuilder: (context, i) {
+                                              double tax = double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty);
+
                                               return Transform.scale(
                                                 scale: i == _index2 ? 1 : 0.95,
                                                 child: Container(
@@ -710,7 +715,7 @@ class _PlaceOrderState extends State<PlaceOrder> {
                                                                               Align(
                                                                                 alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
                                                                                 child: Text(
-                                                                                  formatter.format(double.parse(MyCart[i].price)) + " SDG",
+                                                                                  "Price : "+formatter.format(double.parse(MyCart[i].price)) + " SDG",
                                                                                   style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.4, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
                                                                                 ),
                                                                               ),
@@ -721,6 +726,26 @@ class _PlaceOrderState extends State<PlaceOrder> {
                                                                                   style: TextStyle(color: Colors.red, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold),
                                                                                 ),
                                                                               ),
+
+                                                                              Align(
+                                                                                alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
+                                                                                child: Text(
+                                                                                  "Tax : " + formatter.format(tax) + " SDG",
+                                                                                  //"Tax : " + formatter.format(double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                  style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
+                                                                                ),
+                                                                              ),
+
+                                                                              Divider(height: 8,thickness: 1,),
+                                                                              Align(
+                                                                                alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
+                                                                                child: Text(
+                                                                                  "Total : " + formatter.format(total) + " SDG",
+                                                                                  //"Total : " + formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                  style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
+                                                                                ),
+                                                                              ),
+
                                                                               SizedBox(height: SizeConfig.heightMultiplier! * 2),
                                                                               if (MyCart[i].promo_code_id != null)
                                                                                 Align(

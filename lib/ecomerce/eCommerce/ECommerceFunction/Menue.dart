@@ -20,6 +20,7 @@ class MenueOfEcommarce extends StatefulWidget {
 
 class _MenueOfEcommarceState extends State<MenueOfEcommarce> {
   List<CatogreyList> Menue = [];
+
   Future<List<CatogreyList>> fetchMenue() async {
     final response = await http.get(Uri.parse(
         'http://mse.mahgoubsons.com/api/get/categories/?parent*!underscore!*category*!underscore!*id=0'));
@@ -40,6 +41,7 @@ class _MenueOfEcommarceState extends State<MenueOfEcommarce> {
 
   bool loaded = false;
   var lang;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -161,10 +163,12 @@ class _MenueOfEcommarceState extends State<MenueOfEcommarce> {
                                         // color: Colors.red,
                                       ),
                                       child: Column(
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .start, //Center Row contents horizontally,
-                                        crossAxisAlignment: CrossAxisAlignment
-                                            .center, //Center Row contents vertically,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        //Center Row contents horizontally,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        //Center Row contents vertically,
                                         children: [
                                           InkWell(
                                               // splashColor: Color(0xfff48f92),
@@ -393,7 +397,13 @@ class _MenueOfEcommarceState extends State<MenueOfEcommarce> {
       if (values.length > 0) {
         for (int j = 0; j < values.length; j++) {
           Map<String, dynamic> map2 = values[j];
-          SupMenue.add(CatogreyList.fromJson(map2));
+
+          if (values[j]['id'] == "118" || values[j]['id'] == "124") {
+            print('Not to add ' + values[j]['id']);
+          } else {
+            print('To add ' + values[j]['id']);
+            SupMenue.add(CatogreyList.fromJson(map2));
+          }
         }
       }
       await Future.delayed(const Duration(seconds: 0)).then((value) {

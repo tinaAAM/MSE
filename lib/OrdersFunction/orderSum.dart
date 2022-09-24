@@ -37,6 +37,7 @@ class _OrderSumState extends State<OrderSum> {
   Position? position;
   String? selectedValue;
   String? SelectedCitiesFee;
+
   //============error msg
   bool _absorbing = false;
 
@@ -48,6 +49,7 @@ class _OrderSumState extends State<OrderSum> {
   String selectedAddressId = "";
   String addressCode = "";
   String seletedWareHouseId = "";
+
   //===========================location
 
   String location = 'Null, Press Button';
@@ -56,8 +58,10 @@ class _OrderSumState extends State<OrderSum> {
   TextEditingController name2 = TextEditingController();
   TextEditingController name3 = TextEditingController();
   TextEditingController locationAddress = TextEditingController();
+
   // TextEditingController DetailsAddress = TextEditingController();
   String SelectedAddressText = "";
+
   Future<void> GetAddressFromLatLong(Position position) async {
     List<Placemark> placemarks =
         await placemarkFromCoordinates(position.latitude, position.longitude);
@@ -116,6 +120,7 @@ class _OrderSumState extends State<OrderSum> {
 
 ///////====================all address
   List<DeliveryAddress> addresses = [];
+
   Future<String> fetchAddressList(String token) async {
     final response = await http.get(
       Uri.parse('http://mse.mahgoubsons.com/api/get/delivery_addresses'),
@@ -149,6 +154,7 @@ class _OrderSumState extends State<OrderSum> {
 
   ////================fetch warehouse
   List<WareHouse> warehouse = [];
+
   Future<List<WareHouse>> fetchWarehouse() async {
     final response = await http
         .get(
@@ -181,6 +187,7 @@ class _OrderSumState extends State<OrderSum> {
 
   ///============Address Cities vCitiesCharge
   List<AddressCities> CitiesCharge = [];
+
   //====================keyboard open
 
   @override
@@ -194,14 +201,19 @@ class _OrderSumState extends State<OrderSum> {
       cartAPI.fetchCart().then((value) {
         setState(() {
           MyCart = value;
+
           print("value ${MyCart.length}");
+          //print("cart ${jsonEncode(CartItemClass.fromJson(MyCart))}");
+
           // int i = 0;
           for (int i = 0; i < value.length; i++) {
             //   getImage = new GetPictureItemCartAPI(id: MyCart[i].item_id);
 
-            total = total +
-                ((double.parse(value[i].price) *
-                        double.parse(value[i].item_qty)) -
+            //print(CartItemClass.fromJson(MyCart));
+
+            double tax = double.parse(value[i].price) * (double.parse(value[i].tax_persengae) / 100)  * double.parse(value[i].item_qty);
+
+            total = total + tax + ((double.parse(value[i].price) * double.parse(value[i].item_qty)) -
                     ((double.parse(value[i].price) *
                             double.parse(value[i].item_qty) *
                             double.parse(value[i].percentage)) /
@@ -688,8 +700,9 @@ class _OrderSumState extends State<OrderSum> {
                                 child: Container(
                                     //  color: Colors.blue,
                                     child: Column(
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .start, //Center Column contents vertically,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
+                                        //Center Column contents vertically,
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
@@ -714,6 +727,9 @@ class _OrderSumState extends State<OrderSum> {
                                               setState(() => _index = index),
                                           itemCount: MyCart.length,
                                           itemBuilder: (context, i) {
+
+                                            double tax = double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty);
+                                            //double total = tax + double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty);
                                             return Transform.scale(
                                               scale: i == _index ? 1 : 0.95,
                                               child: Container(
@@ -744,10 +760,12 @@ class _OrderSumState extends State<OrderSum> {
                                                 child: Row(
                                                     mainAxisAlignment:
                                                         MainAxisAlignment
-                                                            .center, //Center Row contents horizontally,
+                                                            .center,
+                                                    //Center Row contents horizontally,
                                                     crossAxisAlignment:
                                                         CrossAxisAlignment
-                                                            .start, //Center Row contents vertically,
+                                                            .start,
+                                                    //Center Row contents vertically,
                                                     children: [
                                                       Container(
                                                         // color: Colors.red,
@@ -844,8 +862,10 @@ class _OrderSumState extends State<OrderSum> {
                                                                         margin:
                                                                             EdgeInsets.all(10),
                                                                         child: Column(
-                                                                            mainAxisAlignment: MainAxisAlignment.center, //Center Row contents horizontally,
-                                                                            crossAxisAlignment: CrossAxisAlignment.start, //Center Row contents vertically,
+                                                                            mainAxisAlignment: MainAxisAlignment.center,
+                                                                            //Center Row contents horizontally,
+                                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                                            //Center Row contents vertically,
                                                                             children: [
                                                                               Align(
                                                                                 alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
@@ -868,10 +888,29 @@ class _OrderSumState extends State<OrderSum> {
                                                                               SizedBox(
                                                                                 height: SizeConfig.heightMultiplier,
                                                                               ),
+                                                                              //tax
                                                                               Align(
                                                                                 alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
                                                                                 child: Text(
-                                                                                  formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                  "Price : "+formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                  //"Tax : " + formatter.format(double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                  style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
+                                                                                ),
+                                                                              ),
+                                                                              Align(
+                                                                                alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
+                                                                                child: Text(
+                                                                                  "Tax : " + formatter.format(tax) + " SDG",
+                                                                                  //"Tax : " + formatter.format(double.parse(MyCart[i].price) * (double.parse(MyCart[i].tax_persengae) / 100) * double.parse(MyCart[i].item_qty)) + " SDG",
+                                                                                  style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
+                                                                                ),
+                                                                              ),
+                                                                              Divider(height: 8,thickness: 1,),
+                                                                              Align(
+                                                                                alignment: lang == "en" ? Alignment.centerLeft : Alignment.centerRight,
+                                                                                child: Text(
+                                                                                  "Total : " + formatter.format(total) + " SDG",
+                                                                                  //"Total : " + formatter.format(double.parse(MyCart[i].price) * double.parse(MyCart[i].item_qty)) + " SDG",
                                                                                   style: TextStyle(color: MyCart[i].promo_code_id != null ? Colors.red : Colors.black, fontSize: SizeConfig.textMultiplier! * 1.5, fontWeight: FontWeight.bold, decoration: MyCart[i].promo_code_id != null ? TextDecoration.lineThrough : TextDecoration.none),
                                                                                 ),
                                                                               ),
@@ -903,8 +942,9 @@ class _OrderSumState extends State<OrderSum> {
                                     height: SizeConfig.heightMultiplier! * 1.5,
                                   ),
                                   Row(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      //Center Row contents horizontally,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
@@ -945,8 +985,9 @@ class _OrderSumState extends State<OrderSum> {
                                     height: SizeConfig.heightMultiplier! * 1.5,
                                   ),
                                   Row(
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      //Center Row contents horizontally,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
@@ -979,8 +1020,9 @@ class _OrderSumState extends State<OrderSum> {
                                       ]),
                                   Row(
                                       mainAxisSize: MainAxisSize.min,
-                                      mainAxisAlignment: MainAxisAlignment
-                                          .start, //Center Row contents horizontally,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      //Center Row contents horizontally,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
@@ -995,8 +1037,8 @@ class _OrderSumState extends State<OrderSum> {
                                                   mainAxisSize:
                                                       MainAxisSize.min,
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .start, //Center Row contents horizontally,
+                                                      MainAxisAlignment.start,
+                                                  //Center Row contents horizontally,
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.center,
 
@@ -1034,8 +1076,8 @@ class _OrderSumState extends State<OrderSum> {
                                                   mainAxisSize:
                                                       MainAxisSize.min,
                                                   mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .start, //Center Row contents horizontally,
+                                                      MainAxisAlignment.start,
+                                                  //Center Row contents horizontally,
                                                   crossAxisAlignment:
                                                       CrossAxisAlignment.center,
                                                   children: [
@@ -1143,8 +1185,8 @@ class _OrderSumState extends State<OrderSum> {
                                               decoration: BoxDecoration(
                                                 //  color: Colors.red,
                                                 border: Border.all(
-                                                    color: Color(
-                                                        0xffD5D3D3), // set border color
+                                                    color: Color(0xffD5D3D3),
+                                                    // set border color
                                                     width:
                                                         1.5), // set border width
                                                 borderRadius: const BorderRadius
@@ -1190,8 +1232,9 @@ class _OrderSumState extends State<OrderSum> {
                                             height: SizeConfig.widthMultiplier,
                                           ),
                                           Row(
-                                            mainAxisAlignment: MainAxisAlignment
-                                                .center, //Center Row contents horizontally,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            //Center Row contents horizontally,
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.center,
                                             children: [
@@ -1218,10 +1261,11 @@ class _OrderSumState extends State<OrderSum> {
                                                   decoration: BoxDecoration(
                                                     //  color: Colors.red,
                                                     border: Border.all(
-                                                        color: Color(
-                                                            0xffD5D3D3), // set border color
-                                                        width:
-                                                            1.5), // set border width
+                                                        color:
+                                                            Color(0xffD5D3D3),
+                                                        // set border color
+                                                        width: 1.5),
+                                                    // set border width
                                                     borderRadius:
                                                         const BorderRadius.all(
                                                             Radius.circular(
@@ -1494,10 +1538,12 @@ class _OrderSumState extends State<OrderSum> {
                                                   child: Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
-                                                              .center, //Center Row contents horizontally,
+                                                              .center,
+                                                      //Center Row contents horizontally,
                                                       crossAxisAlignment:
                                                           CrossAxisAlignment
-                                                              .start, //Center Row contents vertically,
+                                                              .start,
+                                                      //Center Row contents vertically,
                                                       children: [
                                                         Container(
                                                           // color: Colors.red,
@@ -1624,8 +1670,9 @@ class _OrderSumState extends State<OrderSum> {
                                         )),
                                   if (_value != 1)
                                     Row(
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .center, //Center Row contents horizontally,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        //Center Row contents horizontally,
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [

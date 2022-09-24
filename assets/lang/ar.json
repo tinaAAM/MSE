@@ -42,8 +42,8 @@
     "optional":"إختياري",
     "tap to get the current location":"أضغط على الصورة لتحديد موقعك",
     "Area":"المنطقة",
-    "State":"المدينه ",
-    "Region":"الولاية",
+    "State":"الولاية",
+    "Region":"المنطقة",
     "Continuous registration as a farmer":"الإشتراك كمزارع",
     "First Name / Second Name / Third / Last":"الإسم الرباعي",
     "Gender":"الجنس ( ذكر- انثى)",
@@ -286,5 +286,6 @@
     "Rate":"اختر التقييم" ,
     "Select Answer":"اختر الإجابة",
     "Submint":"ارسال",
-    "delete account":"حذف الحساب"
+    "delete account":"حذف الحساب",
+    "Mobile Number 249":"رقم الموبايل 249"
 }

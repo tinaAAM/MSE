@@ -62,7 +62,9 @@ class _EcommMenueState extends State<EcommMenue> {
                         SupMenue[j].url_string)
                     : Entry(SupMenue[j].category_name_arabic,
                         SupMenue[j].url_string);
+
                 SupData.add(entry);
+
                 //     SupData.add(Entry(lang == 'en'
                 //      ? SupMenue[j].category_name_english
                 //      : SupMenue[j].category_name_arabic));
