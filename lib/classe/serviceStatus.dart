@@ -18,7 +18,7 @@ id: 15, subject: Test From Mobile app, custcode: Mob000002, custname: TESTING, s
  */
 class ServiceStatusClass {
   final String id;
-  final String callid;
+  final String? callid;
   final String subject;
   final String custcode;
   final String custname;
