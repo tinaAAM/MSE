@@ -120,7 +120,9 @@ class _ImplementState extends State<Implement> {
         fetchMachineryMenue();
       });
     }));
-    //  WidgetsBinding.instance.addPostFrameCallback((_) => fetchMachinery());
+
+    //WidgetsBinding.instance.addPostFrameCallback((_) => fetchMachinery());
+
     setState(() {
       lang = mySharedPreferences!.getString('lang');
       //  arabicLanguage = lang == 'ar' ? true : false;

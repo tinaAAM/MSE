@@ -345,18 +345,14 @@ class _LoginState extends State<Login> {
                                       print("value of token ${value}");
                                       if (value.isEmpty || value == 'Failed') {
                                       } else {
+
                                         setState(() {
                                           _absorbing = false;
-                                          print(
-                                              "value of token ${userLogin.trongatetoken}");
-                                          mySharedPreferences?.setBool(
-                                              'login', true);
-                                          mySharedPreferences?.setString(
-                                              "user", userLogin.first_name);
-                                          mySharedPreferences?.setString(
-                                              "id", userLogin.id);
-                                          mySharedPreferences?.setString(
-                                              'token', userLogin.trongatetoken);
+                                          print("value of token ${userLogin.trongatetoken}");
+                                          mySharedPreferences?.setBool('login', true);
+                                          mySharedPreferences?.setString("user", userLogin.first_name);
+                                          mySharedPreferences?.setString("id", userLogin.id);
+                                          mySharedPreferences?.setString('token', userLogin.trongatetoken);
                                           token = userLogin.trongatetoken;
                                         });
 

@@ -1028,7 +1028,8 @@ class _DashState extends State<Dash> {
                       fit: FlexFit.loose,
                       child: Container(
                         margin: EdgeInsets.only(
-                          top: SizeConfig.heightMultiplier! * 1.5,
+                          top: SizeConfig.heightMultiplier! * 2.0,
+                          bottom: SizeConfig.heightMultiplier! * 2.0,
                         ),
                         //width: SizeConfig.widthMultiplier! * 130,
                         // height: SizeConfig.heightMultiplier! * 50,
@@ -1047,12 +1048,11 @@ class _DashState extends State<Dash> {
                                     return Builder(
                                         builder: (BuildContext context) {
                                       return Container(
-                                        width:
-                                            SizeConfig.widthMultiplier! * 100,
+                                        width: SizeConfig.widthMultiplier! * 100,
                                         height:
                                             SizeConfig.heightMultiplier! * 30,
                                         margin: EdgeInsets.symmetric(
-                                            horizontal: 10.0),
+                                            horizontal: 0.0),
                                         decoration: BoxDecoration(
                                             // color: Colors.green,
 

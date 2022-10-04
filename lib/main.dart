@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -13,15 +14,36 @@ AppLocale appLocale = AppLocale(Locale("ar"));
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   mySharedPreferences = await SharedPreferences.getInstance();
-  mySharedPreferences!.setString('lang', 'ar');
-  mySharedPreferences!.setBool('login', false);
-  mySharedPreferences!.setString('user', 'our client');
-  mySharedPreferences!.setString('id', '0');
-  mySharedPreferences!.setString('token', '0');
-  mySharedPreferences!.setInt('cartCount', 0);
+
+  if(mySharedPreferences!.getBool('login') != null){
+
+    bool isLogin = mySharedPreferences!.getBool('login')!;
+
+    if(!isLogin){
+      mySharedPreferences!.setString('lang', 'ar');
+      mySharedPreferences!.setBool('login', false);
+      mySharedPreferences!.setString('user', 'our client');
+      mySharedPreferences!.setString('id', '0');
+      mySharedPreferences!.setString('token', '0');
+      mySharedPreferences!.setInt('cartCount', 0);
+    }else{
+      if (kDebugMode) {
+        print('login status : $isLogin');
+        print('Now login with token ${mySharedPreferences!.getString('token')}');
+      }
+    }
+  }else{
+    print('User Not Login');
+    mySharedPreferences!.setString('lang', 'ar');
+    mySharedPreferences!.setBool('login', false);
+    mySharedPreferences!.setString('user', 'our client');
+    mySharedPreferences!.setString('id', '0');
+    mySharedPreferences!.setString('token', '0');
+    mySharedPreferences!.setInt('cartCount', 0);
+  }
 
   runApp(
-    MyApp(),
+    MyApp()
   );
 }
 
@@ -45,6 +67,7 @@ class _MyAppState extends State<MyApp> {
       print("set locsl${_locale}");
     });
   }
+
 
   Widget build(BuildContext context) {
     return MaterialApp(
