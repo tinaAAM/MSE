@@ -46,7 +46,10 @@ class _PaymentMethodState extends State<PaymentMethod> {
           if (values[i] != null) {
             Map<String, dynamic> map = values[i];
             if (map['id'] == '3') {
-              if (userLoginDash.cheque_option == '1') {
+              String chequeOption = mySharedPreferences!.getString('cheque_option')!;
+              //old condition
+              //if (userLoginDash.cheque_option == '1')
+              if (chequeOption == '1') {
                 payment.add(PaymentMethodClass.fromJson(map));
               }
             } else {

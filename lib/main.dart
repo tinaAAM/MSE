@@ -16,20 +16,23 @@ Future<void> main() async {
   mySharedPreferences = await SharedPreferences.getInstance();
 
   if(mySharedPreferences!.getBool('login') != null){
+    bool? isLogin = false;
+    isLogin = mySharedPreferences!.getBool('login');
 
-    bool isLogin = mySharedPreferences!.getBool('login')!;
-
-    if(!isLogin){
+    if(isLogin == false){
       mySharedPreferences!.setString('lang', 'ar');
       mySharedPreferences!.setBool('login', false);
       mySharedPreferences!.setString('user', 'our client');
       mySharedPreferences!.setString('id', '0');
       mySharedPreferences!.setString('token', '0');
       mySharedPreferences!.setInt('cartCount', 0);
+      mySharedPreferences!.setString('cheque_option', '0');
+
     }else{
       if (kDebugMode) {
         print('login status : $isLogin');
         print('Now login with token ${mySharedPreferences!.getString('token')}');
+
       }
     }
   }else{
@@ -40,6 +43,7 @@ Future<void> main() async {
     mySharedPreferences!.setString('id', '0');
     mySharedPreferences!.setString('token', '0');
     mySharedPreferences!.setInt('cartCount', 0);
+    mySharedPreferences!.setString('cheque_option', '0');
   }
 
   runApp(

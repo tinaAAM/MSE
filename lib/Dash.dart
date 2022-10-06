@@ -63,11 +63,13 @@ class _DashState extends State<Dash> {
 
   int _index = 0;
   int _currentPage = 0;
+
   //late Timer _timer;
   bool login = false;
   PageController _pageController =
       PageController(initialPage: 0, viewportFraction: 0.89);
   bool? arabicLanguage;
+
   //===========================
   List<Slide_promo> _slide_promo = [];
 
@@ -111,6 +113,7 @@ class _DashState extends State<Dash> {
 
   /////// ====orders
   List<Order> orders = [];
+
   Future<List<Order>> fetchorder() async {
     ///api/get/store_orders _vTproVebd6F4qjsQfHnWcFuJqGkv7fm
     final response = await http.get(
@@ -131,6 +134,7 @@ class _DashState extends State<Dash> {
 
 //==================cart count
   int cartCountValue = 0;
+
 //=========================
   List<Widget> indicators(imagesLength, currentIndex) {
     return List<Widget>.generate(imagesLength, (index) {
@@ -148,8 +152,10 @@ class _DashState extends State<Dash> {
 
 //====this counter for unread msg
   int unreadCounter = 0;
+
   @override
   void initState() {
+    //userLoginDash =
     fetchAlbum().then((value) {
       setState(() {});
     });
@@ -262,6 +268,7 @@ class _DashState extends State<Dash> {
   }
 
   DateTime? backButtonPressTime;
+
   Future<bool> _onBackPressed() async {
     DateTime now = DateTime.now();
     // final maxDuration = Duration(seconds: 2);
@@ -284,6 +291,7 @@ class _DashState extends State<Dash> {
   }
 
   int _current = 0;
+
   @override
   Widget build(BuildContext context) {
     void onPageChange(int index, CarouselPageChangedReason changeReason) {
@@ -490,8 +498,8 @@ class _DashState extends State<Dash> {
                                 color: Colors.red,
                               ),
                               child: Column(
-                                  mainAxisAlignment: MainAxisAlignment
-                                      .start, //Center Row contents horizontally,
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  //Center Row contents horizontally,
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     InkWell(
@@ -634,7 +642,8 @@ class _DashState extends State<Dash> {
                         ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
-                          title: Icon(Icons.contact_page_rounded, color: Colors.green),
+                          title: Icon(Icons.contact_page_rounded,
+                              color: Colors.green),
                           onTap: () {
                             WhatsApp().launchWhatsapp();
                           },
@@ -1048,7 +1057,8 @@ class _DashState extends State<Dash> {
                                     return Builder(
                                         builder: (BuildContext context) {
                                       return Container(
-                                        width: SizeConfig.widthMultiplier! * 100,
+                                        width:
+                                            SizeConfig.widthMultiplier! * 100,
                                         height:
                                             SizeConfig.heightMultiplier! * 30,
                                         margin: EdgeInsets.symmetric(

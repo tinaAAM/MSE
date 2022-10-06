@@ -83,8 +83,7 @@ class _PlaceOrderState extends State<PlaceOrder> {
             payment.add(value[i]);
           }
           selectedPayment = mySharedPreferences!.getString("payment_method")!;
-          _index1 =
-              payment.indexWhere((element) => element.id == selectedPayment);
+          _index1 = payment.indexWhere((element) => element.id == selectedPayment);
           _paymentValue = _index1;
           transactionFees = double.parse(payment[_index1].transaction_fee);
           print(" _index1 ${_index1}selectedPayment ${selectedPayment}");

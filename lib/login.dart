@@ -353,6 +353,7 @@ class _LoginState extends State<Login> {
                                           mySharedPreferences?.setString("user", userLogin.first_name);
                                           mySharedPreferences?.setString("id", userLogin.id);
                                           mySharedPreferences?.setString('token', userLogin.trongatetoken);
+                                          mySharedPreferences?.setString('cheque_option', userLogin.cheque_option);
                                           token = userLogin.trongatetoken;
                                         });
 
@@ -386,8 +387,7 @@ class _LoginState extends State<Login> {
                                           //     textColor: Colors.white,
                                           //     fontSize: 16.0);
                                           if (e.statusCode == 200) {
-                                            print(
-                                                "response.body in order${userLogin.trongatetoken}======== ${e.body.toString()}");
+                                            print("response.body in order${userLogin.trongatetoken}======== ${e.body.toString()}");
                                             var values = json.decode(e.body);
                                             // print("am here ${values.toString()}");
                                             if (values.length > 0) {
